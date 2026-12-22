@@ -418,8 +418,7 @@ async fn clean_archives_everything_and_starts_a_new_epoch() {
         old_outbox
             .lines()
             .map(|line| serde_json::from_str::<Value>(line).unwrap())
-            .filter(|line| line["id"] == id)
-            .next_back()
+            .rfind(|line| line["id"] == id)
             .unwrap()
     };
     assert_eq!(last_of("long")["status"], "cancelled");

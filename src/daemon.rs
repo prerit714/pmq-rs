@@ -21,6 +21,7 @@ use std::collections::{HashMap, HashSet};
 use std::fs::{self, File, OpenOptions, TryLockError};
 use std::io::{self, Write};
 use std::path::{Path, PathBuf};
+use std::sync::Arc;
 use std::time::{Duration, Instant, SystemTime};
 
 use anyhow::{Context, Result, anyhow};
@@ -566,7 +567,7 @@ impl Daemon {
         info.kind = kind;
         info.bg = request.bg;
         info.cmd = request.summary();
-        info.script = (!request.script.is_empty()).then(|| request.script.clone());
+        info.request = Some(Arc::new(request.clone()));
         self.emit(EventKind::Job(info));
     }
 
@@ -575,7 +576,7 @@ impl Daemon {
         let id = request.id.clone();
         let mut info = JobInfo::new(&id, Kind::Command, Status::Queued);
         info.cmd = request.summary();
-        info.script = (!request.script.is_empty()).then(|| request.script.clone());
+        info.request = Some(Arc::new(request.clone()));
         info.bg = request.bg;
         if self.approve && !self.allowed(&request) {
             info.status = Status::Pending;

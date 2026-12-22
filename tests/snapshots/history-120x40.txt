@@ -1,0 +1,40 @@
+╭─[1] Status───────────────────────────╮╭─old10 · done · 1.2s──────────────────────────────────────────────────────────╮
+│● serving  epoch 0  up 0s             ││$ make step-10                                                                │
+│2 running 2 queued 6 done 4 failed 2 s││old10 output line 5                                                           │
+╰──────────────────────────────────────╯│old10 output line 6                                                           │
+╭─[2] Queue────────────────────────────╮│old10 output line 7                                                           │
+│▶ build cargo build --release      0ms││old10 output line 8                                                           │
+│▶ serve [bg] npm run dev           0ms││old10 output line 9                                                           │
+│· tests cargo test                    ││old10 output line 10                                                          │
+│· lint  cargo clippy                  ││old10 output line 11                                                          │
+│                                      ││old10 output line 12                                                          │
+╰───────────────────────────────1 of 4─╯│old10 output line 13                                                          │
+╭─[3] History──────────────────────────╮│old10 output line 14                                                          │
+│✗ old12 make step-12              1.2s││old10 output line 15                                                          │
+│⊘ old11 make step-11              1.2s││old10 output line 16                                                          │
+│✓ old10 make step-10              1.2s││old10 output line 17                                                          │
+│◷ old9  make step-9               1.2s││old10 output line 18                                                          │
+│✓ old8  make step-8               1.2s││old10 output line 19                                                          │
+│✓ old7  make step-7               1.2s││old10 output line 20                                                          │
+│✗ old6  make step-6               1.2s││old10 output line 21                                                          │
+│⊘ old5  make step-5               1.2s││old10 output line 22                                                          │
+│✓ old4  make step-4               1.2s││old10 output line 23                                                          │
+│◷ old3  make step-3               1.2s││old10 output line 24                                                          │
+│✓ old2  make step-2               1.2s││old10 output line 25                                                          │
+│✓ old1  make step-1               1.2s││old10 output line 26                                                          │
+│                                      ││old10 output line 27                                                          │
+│                                      ││old10 output line 28                                                          │
+│                                      ││old10 output line 29                                                          │
+│                                      ││old10 output line 30                                                          │
+│                                      ││old10 output line 31                                                          │
+│                                      ││old10 output line 32                                                          │
+│                                      ││old10 output line 33                                                          │
+╰──────────────────────────────3 of 12─╯│old10 output line 34                                                          │
+╭─[4] Events───────────────────────────╮│old10 output line 35                                                          │
+│12:00:16 INFO  command_done   id=old1…││old10 output line 36                                                          │
+│12:00:17 INFO  command_done   id=old1…││old10 output line 37                                                          │
+│12:00:18 INFO  command_done   id=old1…││old10 output line 38                                                          │
+│12:00:19 INFO  command_done   id=old1…││old10 output line 39                                                          │
+│12:00:20 INFO  command_done   id=old2…││old10 output line 40                                                          │
+╰─────────────────────────────20 of 20─╯╰──────────────────────────────────────────────────────────line 40 of 40  100%─╯
+ r run again  y copy  h esc back  tab panel  / search                                                 ? keys  q ZZ quit

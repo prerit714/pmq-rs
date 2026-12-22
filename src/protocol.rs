@@ -5,6 +5,7 @@
 
 use std::collections::BTreeMap;
 use std::fmt;
+use std::sync::Arc;
 use std::time::SystemTime;
 
 use serde::{Deserialize, Deserializer, Serialize};
@@ -216,6 +217,35 @@ impl Request {
         found.pop()
     }
 
+    /// Everything besides the command that changes how it runs, one line
+    /// each: what a person must see before approving the request.
+    pub fn options(&self) -> Vec<String> {
+        let mut lines = Vec::new();
+        let mut add = |name: &str, value: String| lines.push(format!("{name:<8} {value}"));
+        if !self.shell.is_empty() {
+            add("shell", self.shell.clone());
+        }
+        if !self.cwd.is_empty() {
+            add("cwd", self.cwd.clone());
+        }
+        if !self.preset.is_empty() {
+            add("preset", self.preset.join(", "));
+        }
+        for (name, value) in &self.env {
+            add("env", format!("{name}={value}"));
+        }
+        if !self.args.is_empty() {
+            add("args", format!("{:?}", self.args));
+        }
+        if !self.timeout.is_empty() {
+            add("timeout", self.timeout.clone());
+        }
+        if !self.stdin.is_empty() {
+            add("stdin", format!("{} bytes", self.stdin.len()));
+        }
+        lines
+    }
+
     /// One line that says what the request does, for lists and logs.
     pub fn summary(&self) -> String {
         match self.kind() {
@@ -365,8 +395,9 @@ pub struct JobInfo {
     /// One line describing the request; empty for a request recorded by an
     /// earlier daemon until the inbox is read.
     pub cmd: String,
-    /// The script the request carries, if it carries one.
-    pub script: Option<String>,
+    /// The whole request, once the inbox line was read: what is needed to
+    /// show a person everything it would do, and to run it again.
+    pub request: Option<Arc<Request>>,
     pub kind: Kind,
     pub status: Status,
     pub bg: bool,
@@ -383,7 +414,7 @@ impl JobInfo {
         JobInfo {
             id: id.to_string(),
             cmd: String::new(),
-            script: None,
+            request: None,
             kind,
             status,
             bg: false,

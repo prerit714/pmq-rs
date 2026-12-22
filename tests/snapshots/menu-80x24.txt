@@ -1,0 +1,24 @@
+╭─[1] Status───────────────╮╭─build · started · 0ms────────────────────────────╮
+│● servi╭─Keys─────────────────────────────────────────────────────────╮       │
+│2 runni│ dd        cancel                                             │       │
+╰───────│ r         run again                                          │       │
+╭─[2] Qu│ R         edit the command, then run it                      │       │
+│▶ build│ y         copy: yy yc yi yo yp                               │       │
+│▶ serve│ yy        copy the command                                   │       │
+│· tests│ yc        copy the command                                   │       │
+│· lint │ yi        copy the id                                        │       │
+│       │ yo        copy the output                                    │       │
+│       │ yp        copy the path of the output file                   │       │
+│       │ f         follow the output as it grows, or stop             │       │
+│       │ l enter   into the main view                                 │       │
+│       │ esc       clear the filter, the search, then the zoom        │       │
+│       │ tab       next panel                                         │       │
+│       │ S-tab     previous panel                                     │       │
+╰───────│ g1-g4     go to a panel by its number                        │       │
+╭─[3] Hi│ ^W w      next view, the main view included                  │       │
+│✓ old10│ ^W j k    the panel below, or above                          │       │
+╰───────│ ^W h l    the panels, or the main view                       │       │
+╭─[4] Ev│ ^W o      only this view: zoom all the way                   │       │
+│12:00:2╰──────────────────────────────────────────────────────1 of 40─╯       │
+╰─────────────────20 of 20─╯╰──────────────────────────────────────────────────╯
+ enter run  / filter  esc close

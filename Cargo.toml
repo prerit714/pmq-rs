@@ -2,7 +2,7 @@
 name = "pmq-rs"
 version = "0.1.0"
 edition = "2024"
-rust-version = "1.87"
+rust-version = "1.89"
 description = "Run host commands from a file-only sandbox: a file queue with a TUI, background jobs, approval and an MCP server"
 license = "MIT"
 repository = "https://github.com/prerit714/pmq-rs"
@@ -26,6 +26,7 @@ serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 sha2 = "0.10"
 tokio = { version = "1", features = ["rt", "rt-multi-thread", "macros", "process", "io-util", "io-std", "sync", "time", "signal"] }
+unicode-segmentation = "1"
 unicode-width = "0.2"
 
 [target.'cfg(unix)'.dependencies]
@@ -57,3 +58,10 @@ strip = true
 
 [profile.dev]
 debug = "line-tables-only"
+
+# The tests draw the TUI at every window size, which is slow without this.
+[profile.dev.package."*"]
+opt-level = 2
+
+[profile.test]
+opt-level = 1

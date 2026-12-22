@@ -1,0 +1,24 @@
+╭─[1] Status───────────────╮╭─build · started · 0ms────────────────────────────╮
+│● serving  epoch 0  up 0s ││$ cargo build --release                           │
+│2 running 2 queued 6 done ││   Compiling pmq-rs                               │
+╰──────────────────────────╯│   Compiling ratatui                              │
+╭─[2] Queue────────────────╮│warning: unused variable                          │
+│▶ build cargo build …  0ms││                                                  │
+│▶ serve [bg] npm run…  0ms││                                                  │
+│· tests cargo test        ││                                                  │
+│· lint  cargo clippy      ││                                                  │
+│                          ││                                                  │
+│                          ││                                                  │
+│                          ││                                                  │
+│                          ││                                                  │
+│                          ││                                                  │
+│                          ││                                                  │
+│                          ││                                                  │
+╰───────────────────1 of 4─╯│                                                  │
+╭─[3] History──────────────╮│                                                  │
+│✗ old12 make step-12  1.2s││                                                  │
+╰──────────────────1 of 12─╯│                                                  │
+╭─[4] Events───────────────╮│                                                  │
+│12:00:20 INFO  command_do…││                                                  │
+╰─────────────────20 of 20─╯╰──────────────────────────────────────────────────╯
+ dd cancel  r run again  y copy  l enter view  tab panel  …   ? keys  q ZZ quit

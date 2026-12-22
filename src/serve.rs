@@ -136,7 +136,18 @@ pub fn approve_on_terminal(
             match event.kind {
                 EventKind::Clean => asked.clear(),
                 EventKind::Job(job) if job.status == Status::Pending && asked.insert(job.id.clone()) => {
-                    let _ = ask.send((job.id, job.cmd));
+                    // Everything that decides what would run is shown, not
+                    // only the command line.
+                    let mut question = job.cmd.clone();
+                    if let Some(request) = &job.request {
+                        for option in request.options() {
+                            question.push_str(&format!("\n    {option}"));
+                        }
+                        for line in request.script.lines() {
+                            question.push_str(&format!("\n    | {line}"));
+                        }
+                    }
+                    let _ = ask.send((job.id, question));
                 }
                 _ => {}
             }
