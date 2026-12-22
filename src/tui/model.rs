@@ -562,13 +562,14 @@ impl Model {
             self.effects.push(Effect::Quit);
             return;
         }
-        let lines = vec![
-            format!(
-                "{} still running.",
-                if running == 1 { "1 command is".to_string() } else { format!("{running} commands are") }
-            ),
-            "Quitting interrupts them; they are not run again.".to_string(),
-        ];
+        let lines = if running == 1 {
+            vec!["1 command is still running.".to_string(), "Quitting interrupts it; it is not run again.".to_string()]
+        } else {
+            vec![
+                format!("{running} commands are still running."),
+                "Quitting interrupts them; they are not run again.".to_string(),
+            ]
+        };
         self.ask("Quit", lines, vec![Effect::Quit], String::new());
     }
 

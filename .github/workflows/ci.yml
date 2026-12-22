@@ -1,0 +1,55 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo fmt --check
+      - run: cargo clippy --all-targets --locked -- -D warnings
+      - run: cargo test --locked
+
+  # The oldest Rust that Cargo.toml promises.
+  msrv:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@1.89
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo check --locked
+
+  # The install script on a machine that lacks what it needs, and on one that has it.
+  install:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: a missing tool is named
+        run: |
+          mkdir empty
+          if out=$(PATH="$PWD/empty" /bin/sh install.sh 2>&1); then echo "it should have failed"; exit 1; fi
+          echo "$out"
+          echo "$out" | grep -q "not found: git cargo"
+      - name: it installs from this checkout
+        run: |
+          PMQ_RS_REPO="$PWD" PMQ_RS_SRC="$RUNNER_TEMP/src" PMQ_RS_BIN="$RUNNER_TEMP/bin" sh install.sh
+          "$RUNNER_TEMP/bin/pmq-rs" version

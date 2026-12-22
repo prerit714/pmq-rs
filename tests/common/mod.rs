@@ -52,7 +52,10 @@ pub async fn start_with(tweak: impl FnOnce(&mut Config)) -> Harness {
 /// Starts a daemon on `root` and returns once it is serving.
 pub async fn start_in(root: TempDir, tweak: impl FnOnce(&mut Config)) -> Harness {
     // What the commands in these tests are made of.
+    #[cfg(unix)]
     require(&["sh", "sleep", "cat", "head", "tr", "ls", "basename"]);
+    #[cfg(windows)]
+    require(&["powershell", "cmd", "ping", "tasklist", "taskkill"]);
     let mut config = config(root.path());
     config.log = Logger::open(&config.dir, None, None).unwrap();
     let (events, seen) = mpsc::unbounded_channel();
@@ -257,8 +260,7 @@ pub fn end_process(pid: &str) {
 
 /// Where a program is, if it is installed.
 pub fn find_program(name: &str) -> Option<PathBuf> {
-    let path = std::env::var_os("PATH")?;
-    std::env::split_paths(&path).map(|folder| folder.join(name)).find(|candidate| candidate.is_file())
+    pmq_rs::platform::find_program(name)
 }
 
 /// Stops the test with a clear message unless every one of these programs

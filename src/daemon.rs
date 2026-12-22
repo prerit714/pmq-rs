@@ -98,7 +98,7 @@ impl Config {
             timeout: Duration::from_secs(300),
             max_timeout: None,
             poll: Duration::from_millis(100),
-            poll_active: Duration::from_millis(10),
+            poll_active: Duration::from_millis(2),
             heartbeat: Duration::from_secs(2),
             max_output: 64 << 10,
             max_output_limit: 1 << 20,

@@ -1625,3 +1625,22 @@ fn whole_screens_look_as_expected() {
     snapshot("question-80x24", &ui);
     drop(ui.root);
 }
+
+/// The table of keys in the README is the binding table, written out.
+#[test]
+fn the_readme_lists_the_keys_as_they_are() {
+    let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("README.md");
+    let readme = fs::read_to_string(&path).unwrap().replace("\r\n", "\n");
+    let (start, end) = ("<!-- keys:start -->\n", "<!-- keys:end -->");
+    let from = readme.find(start).expect("the README marks where the keys begin") + start.len();
+    let to = readme.find(end).expect("the README marks where the keys end");
+    let table = keys::markdown_table();
+    if std::env::var_os("UPDATE_SNAPSHOTS").is_some() {
+        fs::write(&path, format!("{}{table}{}", &readme[..from], &readme[to..])).unwrap();
+        return;
+    }
+    assert!(
+        readme[from..to] == table,
+        "the keys in the README are out of date; run the tests once with UPDATE_SNAPSHOTS=1"
+    );
+}
