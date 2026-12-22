@@ -117,8 +117,9 @@ impl HeadTail {
         }
     }
 
-    /// Returns what was kept as valid UTF-8, at most `max` bytes unless the
-    /// output held invalid bytes, and whether anything was dropped. If bytes
+    /// Returns what was kept as valid UTF-8 and whether anything was dropped.
+    /// It is at most `max` bytes, unless the output held invalid bytes or
+    /// `max` is smaller than the marker alone. If bytes
     /// were dropped, one marker line between the head and the tail says how
     /// many.
     pub fn render(&self, file: &str) -> (String, bool) {
@@ -127,11 +128,13 @@ impl HeadTail {
             all.extend_from_slice(&self.tail);
             return (String::from_utf8_lossy(&all).into_owned(), false);
         }
-        let head = without_cut_character(&self.head);
         let place = if file.is_empty() { String::new() } else { format!("; full output in {file}") };
         let marker = |dropped: u64| format!("\n[pmq: {dropped} bytes dropped here{place}]\n");
-        // The marker for the total is the longest it can be.
-        let keep = self.max.saturating_sub(head.len() + marker(self.total).len());
+        // The marker for the total is the longest it can be. With a very
+        // small limit it leaves less room than the head would take.
+        let room = self.max.saturating_sub(marker(self.total).len());
+        let head = without_cut_character(&self.head[..self.head.len().min(room)]);
+        let keep = room - head.len();
         let mut tail = &self.tail[self.tail.len().saturating_sub(keep)..];
         for _ in 0..3 {
             match tail.first() {
@@ -293,7 +296,12 @@ fn start(spec: &JobSpec, sink: &Arc<Sink>) -> Result<Started, String> {
         .envs(spec.env.iter().map(|(name, value)| (name, value)))
         .stdin(if spec.stdin.is_empty() { Stdio::null() } else { Stdio::piped() });
 
-    let child = command.spawn().map_err(|error| format!("cannot start {:?}: {error}", spec.argv[0]))?;
+    let child = command.spawn().map_err(|error| match error.kind() {
+        std::io::ErrorKind::NotFound if spec.dir.is_dir() => {
+            format!("cannot start {:?}: it is not installed on the host, or not on its PATH", spec.argv[0])
+        }
+        _ => format!("cannot start {:?}: {error}", spec.argv[0]),
+    })?;
     // The command value still holds this side's copies of the pipe ends the
     // child writes to; the pipes cannot end until they are closed.
     drop(command);

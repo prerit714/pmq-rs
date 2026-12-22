@@ -4,7 +4,7 @@
 use std::fs::{self, OpenOptions};
 use std::io::Write;
 use std::path::{Path, PathBuf};
-use std::process::{Command, Output, Stdio};
+use std::process::{Output, Stdio};
 use std::time::{Duration, Instant};
 
 use pmq_rs::client::Client;
@@ -51,6 +51,8 @@ pub async fn start_with(tweak: impl FnOnce(&mut Config)) -> Harness {
 
 /// Starts a daemon on `root` and returns once it is serving.
 pub async fn start_in(root: TempDir, tweak: impl FnOnce(&mut Config)) -> Harness {
+    // What the commands in these tests are made of.
+    require(&["sh", "sleep", "cat", "head", "tr", "ls", "basename"]);
     let mut config = config(root.path());
     config.log = Logger::open(&config.dir, None, None).unwrap();
     let (events, seen) = mpsc::unbounded_channel();
@@ -193,12 +195,18 @@ impl Harness {
 
     /// Runs the helper script the daemon wrote into its folder.
     pub async fn helper(&self, args: &[&str]) -> Output {
-        let run = tokio::process::Command::new("sh")
-            .arg(self.path("pmq.sh"))
-            .args(args)
-            .current_dir(self.root.path())
-            .stdin(Stdio::null())
-            .output();
+        self.helper_with_tools(None, args).await
+    }
+
+    /// Runs the helper script where only the programs in `tools` exist.
+    pub async fn helper_with_tools(&self, tools: Option<&std::path::Path>, args: &[&str]) -> Output {
+        let sh = find_program("sh").expect("sh");
+        let mut command = tokio::process::Command::new(sh);
+        if let Some(tools) = tools {
+            command.env("PATH", tools);
+        }
+        let run =
+            command.arg(self.path("pmq.sh")).args(args).current_dir(self.root.path()).stdin(Stdio::null()).output();
         tokio::time::timeout(Duration::from_secs(60), run).await.expect("pmq.sh did not exit").unwrap()
     }
 }
@@ -233,5 +241,34 @@ pub async fn eventually(what: &str, mut check: impl FnMut() -> bool) {
 /// Whether a process with this id exists.
 #[cfg(unix)]
 pub fn process_exists(pid: &str) -> bool {
-    Command::new("kill").args(["-0", pid.trim()]).stderr(Stdio::null()).status().is_ok_and(|status| status.success())
+    let pid: i32 = pid.trim().parse().expect("a process id");
+    // Signal 0 checks without sending anything.
+    unsafe { libc::kill(pid, 0) == 0 }
+}
+
+/// Ends a process the test left behind on purpose.
+#[cfg(unix)]
+pub fn end_process(pid: &str) {
+    let pid: i32 = pid.trim().parse().expect("a process id");
+    unsafe {
+        libc::kill(pid, libc::SIGKILL);
+    }
+}
+
+/// Where a program is, if it is installed.
+pub fn find_program(name: &str) -> Option<PathBuf> {
+    let path = std::env::var_os("PATH")?;
+    std::env::split_paths(&path).map(|folder| folder.join(name)).find(|candidate| candidate.is_file())
+}
+
+/// Stops the test with a clear message unless every one of these programs
+/// is installed. The tests run real commands and take none of them for
+/// granted.
+pub fn require(tools: &[&str]) {
+    for tool in tools {
+        assert!(
+            find_program(tool).is_some(),
+            "this test runs real commands and needs `{tool}`, which was not found on PATH; install it to run the test"
+        );
+    }
 }

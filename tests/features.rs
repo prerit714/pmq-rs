@@ -1,3 +1,4 @@
+#![cfg(unix)]
 //! Everything a request can ask for and everything the operator can do,
 //! checked against a real daemon.
 
@@ -144,6 +145,7 @@ async fn the_status_file_describes_the_daemon() {
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn a_request_can_set_its_options() {
+    require(&["bash"]);
     let daemon = start().await;
     fs::create_dir(daemon.root.path().join("sub")).unwrap();
     daemon.send(
@@ -198,14 +200,37 @@ async fn bad_options_fail_without_running() {
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn a_missing_shell_is_reported() {
+    // A shell that is certainly not installed: an empty PATH for the
+    // command, and a daemon told to use a shell this machine may not have.
     let daemon = start_with(|config| config.shell = pmq_rs::shell::Shell::Pwsh).await;
-    daemon.send(json!({"id": "t1", "cmd": "echo hi", "env": {"PATH": "/nonexistent"}}));
+    daemon.send(json!({"id": "t1", "cmd": "echo hi", "shell": "bash", "env": {"PATH": "/nonexistent"}}));
     let result = daemon.result("t1").await;
-    if result.status == Status::Failed {
-        assert_eq!(result.exit, -1);
-        assert!(result.output.contains("pmq: cannot start \"pwsh\""), "{}", result.output);
-        assert_eq!(daemon.statuses("t1"), ["started", "failed"]);
+    assert_eq!((result.status, result.exit), (Status::Failed, -1));
+    assert_eq!(result.output, "pmq: cannot start \"bash\": it is not installed on the host, or not on its PATH\n");
+    assert_eq!(daemon.statuses("t1"), ["started", "failed"]);
+
+    // The daemon looks for its own shell when it starts and says so at once
+    // if it is missing, instead of leaving it to the first command.
+    let status = || fs::read_to_string(daemon.path("status.json")).unwrap();
+    if find_program("pwsh").is_none() {
+        eventually("the missing shell is noted", || status().contains("\"shell_version\": \"not installed\"")).await;
+        let warned = daemon.logged("shell_not_found");
+        assert_eq!(warned.len(), 1);
+        assert_eq!((warned[0]["level"].as_str(), warned[0]["shell"].as_str()), (Some("WARN"), Some("pwsh")));
+        daemon.send(json!({"id": "t2", "cmd": "echo hi"}));
+        assert!(daemon.result("t2").await.output.contains("cannot start \"pwsh\": it is not installed"));
     }
+    daemon.stop().await;
+
+    // A shell that is there is not complained about, and says what it is.
+    require(&["bash"]);
+    let daemon = start_with(|config| config.shell = pmq_rs::shell::Shell::Bash).await;
+    eventually("the shell was looked at", || {
+        fs::read_to_string(daemon.path("status.json")).unwrap().contains("\"shell_version\": \"")
+    })
+    .await;
+    assert!(!fs::read_to_string(daemon.path("status.json")).unwrap().contains("not installed"));
+    assert_eq!(daemon.logged("shell_not_found").len(), 0);
     daemon.stop().await;
 }
 
@@ -501,12 +526,13 @@ async fn a_background_child_holding_the_output_does_not_hang_the_result() {
     // The command ended normally, so what it left behind keeps running.
     let pid = fs::read_to_string(daemon.root.path().join("child.pid")).unwrap();
     assert!(process_exists(&pid));
-    let _ = std::process::Command::new("kill").arg(pid.trim()).status();
+    end_process(&pid);
     daemon.stop().await;
 }
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn a_script_needs_no_quoting() {
+    require(&["bash"]);
     let daemon = start().await;
     let script = "#!/usr/bin/env bash\nset -euo pipefail\nwords=(one \"two words\" 'it''s')\nprintf '%s|' \"${words[@]}\" \"$@\"\necho\ncat <<'END'\n$HOME \"quoted\" `ticks` \\back\nEND\n";
     daemon.send(json!({"id": "s1", "script": script, "args": ["arg one", "$x"]}));

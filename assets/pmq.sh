@@ -1,5 +1,7 @@
 #!/bin/sh
-# pmq.sh - run commands on the host through pmq, using nothing but sh.
+# pmq.sh - run commands on the host through pmq, using sh and a few standard
+# tools (sed, awk, grep, tr, sleep, wc, cat, tail). Each command checks for
+# the ones it needs and says which is missing.
 #
 # The pmq daemon writes this file into its folder. Call it from wherever that
 # folder is visible (for example inside a sandbox):
@@ -27,11 +29,27 @@
 # running, bad usage).
 # Output over 64 KiB is cut to its start and end; `output ID` prints all of it.
 
-dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd) || exit 126
+die() { echo "pmq.sh: $*" >&2; exit 126; }
+
+# need TOOL...: stop with a clear message unless every TOOL can be run here.
+# Nothing but sh itself is taken for granted: a sandbox may lack any of them.
+need() {
+	for tool in "$@"; do
+		command -v "$tool" >/dev/null 2>&1 ||
+			die "'$tool' is not installed here and 'pmq.sh ${cmd:-help}' needs it; install it, or use the pmq-rs program instead, which needs no other tool"
+	done
+}
+
+cmd=${1:-}
+case $0 in
+*/*) dir=${0%/*} ;;
+*) dir=. ;;
+esac
+dir=$(CDPATH= cd -- "$dir" && pwd) || die "cannot find the folder this script is in"
+[ -d "$dir" ] || die "cannot find the folder this script is in"
+need printf
 tab=$(printf '\t')
 cr=$(printf '\r')
-
-die() { echo "pmq.sh: $*" >&2; exit 126; }
 
 # esc STRING: STRING as the inside of a JSON string.
 esc() {
@@ -47,7 +65,23 @@ alive() {
 		die "the pmq daemon is not running; ask the user to start it on the host"
 }
 
-newid() { echo "sh-$(date +%s)-$$"; }
+# epoch: the time in seconds. `date +%s` is not in POSIX, so what it prints
+# is checked, and awk is asked instead if that is not a number.
+epoch() {
+	now=$(date +%s 2>/dev/null)
+	case $now in
+	'' | *[!0-9]*) now=$(awk 'BEGIN { srand(); print srand() }' 2>/dev/null) ;;
+	esac
+	case $now in
+	'' | *[!0-9]*) die "cannot tell the time here: neither 'date +%s' nor awk gives it" ;;
+	esac
+	echo "$now"
+}
+
+newid() {
+	stamp=$(epoch) || exit 126
+	echo "sh-$stamp-$$"
+}
 
 # plainid ID: ID as a file name. Upper case is folded, with a word about it.
 plainid() {
@@ -76,7 +110,7 @@ seconds() {
 submit() { printf '%s\n' "$1" >>"$dir/inbox.jsonl" || die "cannot write the inbox"; }
 
 # field NAME FILE: a number or a simple string field of a result file.
-field() { sed -n "s/.*\"$1\":\"\\{0,1\\}\\([a-z0-9-]*\\).*/\\1/p" "$2" | head -n 1; }
+field() { sed -n "1s/.*\"$1\":\"\\{0,1\\}\\([a-z0-9-]*\\).*/\\1/p" "$2"; }
 
 # message FILE: the "output" text of a result file, unescaped. For pmq's own
 # short messages; command output is read from the .log file instead.
@@ -110,13 +144,15 @@ nap() { sleep "$1" 2>/dev/null || sleep 1; }
 await() {
 	n=0
 	beat=$(heartbeat)
-	began=$(date +%s)
+	began=0
+	[ -z "${2:-}" ] || began=$(epoch) || exit 126
 	while [ ! -f "$dir/jobs/$1.json" ]; do
 		# Look often at first, so a short command is noticed at once.
 		if [ $n -lt 20 ]; then nap 0.05; else nap 0.2; fi
 		n=$((n + 1))
-		if [ -n "${2:-}" ] && [ $((n % 4)) -eq 0 ] && [ $(($(date +%s) - began)) -ge "$2" ]; then
-			return 1
+		if [ -n "${2:-}" ] && [ $((n % 4)) -eq 0 ]; then
+			now=$(epoch) || exit 126
+			[ $((now - began)) -lt "$2" ] || return 1
 		fi
 		if [ $((n % 50)) -eq 0 ]; then
 			now=$(heartbeat)
@@ -135,7 +171,12 @@ show() {
 	if [ "$size" -le 65536 ]; then
 		cat "$log"
 	else
-		head -c 16384 "$log"
+		# `head -c` is not in POSIX: without it dd does the same, and
+		# without either the whole output is printed.
+		head -c 16384 "$log" 2>/dev/null || dd if="$log" bs=16384 count=1 2>/dev/null || {
+			cat "$log"
+			return 0
+		}
 		printf '\n[pmq: %s bytes dropped here; full output in jobs/%s.log]\n' $((size - 65536)) "$1"
 		tail -c 49152 "$log"
 	fi
@@ -179,8 +220,19 @@ waitfor() {
 	exit 123
 }
 
-cmd=${1:-}
 [ $# -gt 0 ] && shift
+
+# What each command runs besides sh, checked before anything is sent.
+waiting="sleep awk wc tr cat tail"
+case $cmd in
+run) need sed awk grep tr $waiting ;;
+start) need sed awk grep tr ;;
+wait) need sed grep $waiting ;;
+tail) need sed tail ;;
+output) need cat ;;
+cancel | clean) need sed awk grep sleep ;;
+status) need grep cat ;;
+esac
 
 case $cmd in
 run | start)
@@ -279,7 +331,11 @@ status)
 	cat "$dir/status.json"
 	;;
 *)
-	sed -n '2,/^$/s/^# \{0,1\}//p' "$0"
+	if command -v sed >/dev/null 2>&1; then
+		sed -n '2,/^$/s/^# \{0,1\}//p' "$0"
+	else
+		echo "pmq.sh - run commands on the host through pmq; the top of $0 says how"
+	fi
 	[ "$cmd" = help ] || exit 126
 	;;
 esac

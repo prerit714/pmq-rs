@@ -1,3 +1,4 @@
+#![cfg(unix)]
 //! The guarantees of the protocol, checked against a real daemon that runs
 //! real commands in a temporary folder.
 

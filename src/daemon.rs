@@ -263,7 +263,7 @@ pub async fn run(config: Config, mut actions: Option<mpsc::Receiver<Action>>, mu
     daemon.emit(EventKind::State);
 
     let (version_found, mut version) = oneshot::channel();
-    tokio::spawn(shell_version(daemon.cfg.shell, version_found));
+    tokio::spawn(probe_shell(daemon.cfg.shell, version_found));
     let mut version_pending = true;
 
     let mut beat = tokio::time::interval(daemon.cfg.heartbeat);
@@ -295,10 +295,23 @@ pub async fn run(config: Config, mut actions: Option<mpsc::Receiver<Action>>, mu
             },
             found = &mut version, if version_pending => {
                 version_pending = false;
-                if let Ok(found) = found {
-                    daemon.shell_version = found;
-                    daemon.dirty = true;
+                match found {
+                    Ok(Some(version)) => daemon.shell_version = version,
+                    // Nothing is assumed to be installed: say so now, not
+                    // only when the first command fails.
+                    Ok(None) => {
+                        daemon.shell_version = "not installed".to_string();
+                        daemon.log.warn(
+                            "shell_not_found",
+                            &[
+                                ("shell", daemon.cfg.shell.as_str().into()),
+                                ("hint", "commands fail until it is installed; --shell picks another".into()),
+                            ],
+                        );
+                    }
+                    Err(_) => {}
                 }
+                daemon.dirty = true;
             }
             _ = beat.tick() => daemon.dirty = true,
         }
@@ -326,19 +339,24 @@ async fn next_action(actions: &mut Option<mpsc::Receiver<Action>>) -> Option<Act
     }
 }
 
-/// Asks the shell for its version; sends "" if it does not say.
-async fn shell_version(shell: Shell, found: oneshot::Sender<String>) {
+/// Looks for the shell and asks it for its version. Sends `None` if the
+/// shell is not installed, and "" if it is but does not say its version.
+async fn probe_shell(shell: Shell, found: oneshot::Sender<Option<String>>) {
+    let Some(program) = platform::find_program(shell.as_str()) else {
+        let _ = found.send(None);
+        return;
+    };
     let mut version = String::new();
     if let Some(script) = shell.version_script()
         && let Ok(argv) = shell.command(script)
     {
-        let mut command = tokio::process::Command::new(&argv[0]);
+        let mut command = tokio::process::Command::new(program);
         command.args(&argv[1..]).stdin(std::process::Stdio::null()).kill_on_drop(true);
         if let Ok(Ok(output)) = tokio::time::timeout(Duration::from_secs(20), command.output()).await {
             version = String::from_utf8_lossy(&output.stdout).trim().to_string();
         }
     }
-    let _ = found.send(version);
+    let _ = found.send(Some(version));
 }
 
 impl Daemon {

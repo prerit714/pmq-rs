@@ -1,3 +1,4 @@
+#![cfg(unix)]
 //! The three ways to call the daemon: the pmq-rs commands, the helper
 //! script and the MCP server. Each runs as its own process against a real
 //! daemon, as it would in a sandbox.
@@ -13,6 +14,7 @@ use serde_json::{Value, json};
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn run_passes_on_output_and_exit_code() {
+    require(&["bash"]);
     let daemon = start().await;
     let done = daemon.pmq(&["run", "echo hello; echo warn >&2"]).await;
     assert_eq!((code(&done), stdout(&done).as_str(), stderr(&done).as_str()), (0, "hello\nwarn\n", ""));
@@ -74,6 +76,7 @@ async fn run_can_print_its_output_in_other_ways() {
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn a_script_file_runs_without_quoting() {
+    require(&["bash"]);
     let daemon = start().await;
     let script = "#!/usr/bin/env bash\nlist=(\"a b\" 'c\"d')\nprintf '<%s>' \"${list[@]}\" \"$@\"\necho\n";
     fs::write(daemon.root.path().join("build.sh"), script).unwrap();
@@ -313,7 +316,8 @@ async fn the_helper_script_is_installed() {
 }
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
-async fn the_helper_script_needs_only_sh() {
+async fn the_helper_script_runs_commands() {
+    require(&["bash"]);
     let daemon = start().await;
     let run = daemon.helper(&["run", "echo hello; exit 4"]).await;
     assert_eq!((code(&run), stdout(&run).as_str()), (4, "hello\n"));
@@ -419,6 +423,80 @@ async fn the_helper_script_bounds_long_output() {
     daemon.stop().await;
 }
 
+/// A folder that holds links to these programs and nothing else: what the
+/// helper script finds in a bare sandbox.
+fn folder_with(tools: &[&str]) -> tempfile::TempDir {
+    let folder = tempfile::tempdir().unwrap();
+    for tool in tools {
+        let program = fs::canonicalize(find_program(tool).unwrap()).unwrap();
+        std::os::unix::fs::symlink(program, folder.path().join(tool)).unwrap();
+    }
+    folder
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn the_helper_script_takes_no_tool_for_granted() {
+    // Everything it runs besides sh itself. `date`, `head` and `dd` are
+    // used if they are there and done without if they are not.
+    let needed = ["sed", "awk", "grep", "tr", "sleep", "wc", "cat", "tail"];
+    require(&needed);
+    let daemon = start().await;
+
+    // With these and nothing else on PATH every command works, so the list
+    // is complete.
+    let bare = folder_with(&needed);
+    let helper = async |args: &[&str]| daemon.helper_with_tools(Some(bare.path()), args).await;
+    let run = helper(&["run", "-i", "bare1", "echo 'in a \"bare\" sandbox'; exit 3"]).await;
+    assert_eq!((code(&run), stdout(&run).as_str(), stderr(&run).as_str()), (3, "in a \"bare\" sandbox\n", ""));
+    let long = helper(&["run", "-i", "bare2", "head -c 200000 /dev/zero | tr '\\0' 'x'; echo; echo the end"]).await;
+    assert!(stdout(&long).ends_with("the end\n"), "long output still arrives without head and dd");
+    assert_eq!(code(&helper(&["start", "-i", "bare3", "echo begun; sleep 30"]).await), 0);
+    eventually("it has begun", || fs::read_to_string(daemon.path("jobs/bare3.log")).is_ok_and(|log| log == "begun\n"))
+        .await;
+    assert_eq!(stdout(&helper(&["tail", "bare3"]).await), "begun\n");
+    assert_eq!(stdout(&helper(&["output", "bare3"]).await), "begun\n");
+    // Without `date`, the wait is timed with awk.
+    let early = helper(&["wait", "-w", "1", "bare3"]).await;
+    assert_eq!((code(&early), stdout(&early).as_str()), (123, "begun\n"));
+    assert!(stdout(&helper(&["status"]).await).contains("\"bare3\""));
+    assert_eq!(code(&helper(&["cancel", "bare3"]).await), 0);
+    assert_eq!(code(&helper(&["wait", "bare3"]).await), 125);
+    assert!(stdout(&helper(&["help"]).await).starts_with("pmq.sh - run commands on the host"));
+    assert!(stdout(&helper(&["clean"]).await).starts_with("cleaned; epoch 1"));
+
+    // Without one of them, a command that needs it says which one is
+    // missing, before it sends anything.
+    let commands: [(&[&str], &[&str]); 7] = [
+        (&["run", "echo never >> ran.txt"], &["sed", "awk", "grep", "tr", "sleep", "wc", "cat", "tail"]),
+        (&["start", "echo never >> ran.txt"], &["sed", "awk", "grep", "tr"]),
+        (&["wait", "bare1"], &["sed", "grep", "sleep", "awk", "wc", "tr", "cat", "tail"]),
+        (&["tail", "bare1"], &["sed", "tail"]),
+        (&["output", "bare1"], &["cat"]),
+        (&["cancel", "bare1"], &["sed", "awk", "grep", "sleep"]),
+        (&["status"], &["grep", "cat"]),
+    ];
+    let inbox = fs::read_to_string(daemon.path("inbox.jsonl")).unwrap();
+    for (command, tools) in commands {
+        for missing in tools {
+            let rest: Vec<&str> = needed.iter().copied().filter(|tool| tool != missing).collect();
+            let folder = folder_with(&rest);
+            let output = daemon.helper_with_tools(Some(folder.path()), command).await;
+            assert_eq!(code(&output), 126, "{command:?} without {missing}: {}", stderr(&output));
+            let said = format!("pmq.sh: '{missing}' is not installed here and 'pmq.sh {}' needs it", command[0]);
+            assert!(stderr(&output).starts_with(&said), "{command:?} without {missing}: {}", stderr(&output));
+            assert_eq!(stdout(&output), "");
+        }
+    }
+    assert_eq!(fs::read_to_string(daemon.path("inbox.jsonl")).unwrap(), inbox, "nothing was sent");
+    assert!(!daemon.root.path().join("ran.txt").exists());
+    // Help needs nothing at all.
+    let nothing = folder_with(&[]);
+    let help = daemon.helper_with_tools(Some(nothing.path()), &["help"]).await;
+    assert_eq!(code(&help), 0);
+    assert!(stdout(&help).starts_with("pmq.sh - run commands on the host"), "{}", stdout(&help));
+    daemon.stop().await;
+}
+
 // --- the MCP server ---
 
 /// Sends requests to `pmq-rs mcp` and returns its answers by id.
@@ -475,6 +553,7 @@ async fn the_mcp_server_shakes_hands() {
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn the_mcp_tools_run_follow_and_stop_commands() {
+    require(&["bash"]);
     let daemon = start().await;
     let answers = mcp(
         &daemon,
