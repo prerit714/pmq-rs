@@ -8,7 +8,7 @@ use std::time::{Duration, SystemTime, UNIX_EPOCH};
 use pmq_rs::logging::{Level, LogLine};
 use pmq_rs::protocol::{Action, DaemonState, Event, EventKind, JobInfo, Kind, Request, Status};
 use pmq_rs::tui::keys::{self, parse_keys};
-use pmq_rs::tui::model::{EVENTS, Effect, HISTORY, Mode, Model, Msg, PANEL_COUNT, QUEUE, STATUS, Zoom};
+use pmq_rs::tui::model::{EVENTS, Effect, HISTORY, Mode, Model, Msg, QUEUE, STATUS, Zoom};
 use pmq_rs::tui::view::{cells, draw, screen_text};
 use ratatui::buffer::Buffer;
 use ratatui::layout::Rect;
@@ -205,9 +205,9 @@ fn check(ui: &Ui, what: &str) {
     }
     // The views tile the window above the bottom line.
     let mut areas = Vec::new();
-    for panel in 0..PANEL_COUNT {
-        if model.rects[panel].h > 0 {
-            areas.push((model.rects[panel], format!("panel {panel}")));
+    for (panel, rect) in model.rects.iter().enumerate() {
+        if rect.h > 0 {
+            areas.push((*rect, format!("panel {panel}")));
         }
     }
     if model.main_at.h > 0 {
@@ -865,7 +865,7 @@ fn yanking_copies_what_was_asked_for() {
         [Effect::Copy("   Compiling pmq-rs\n   Compiling ratatui\nwarning: unused variable".into())]
     );
     ui.keys("yp");
-    let path = ui.model.dir.join("jobs/build.log").display().to_string();
+    let path = ui.model.dir.join("jobs").join("build.log").display().to_string();
     assert_eq!(ui.effects(), [Effect::Copy(path)]);
     ui.keys("2yi");
     assert_eq!(ui.effects(), [Effect::Copy("build\nserve".into())]);
