@@ -88,8 +88,17 @@ async fn no_id_can_write_outside_the_jobs_folder() {
         .collect();
     outside.sort();
     assert_eq!(outside, [".pmq"]);
-    let inside = fs::read_dir(&daemon.dir).unwrap().count();
-    assert_eq!(inside, 7, "inbox, outbox, jobs, log, status, lock, helper");
+    // A file being replaced exists for a moment under a temporary name: the
+    // status file is rewritten all the time.
+    let mut inside = Vec::new();
+    for entry in fs::read_dir(&daemon.dir).unwrap().flatten() {
+        let name = entry.file_name().into_string().unwrap();
+        if !name.ends_with(".tmp") {
+            inside.push(name);
+        }
+    }
+    inside.sort();
+    assert_eq!(inside, ["daemon.lock", "inbox.jsonl", "jobs", "outbox.jsonl", "pmq.log", "pmq.sh", "status.json"]);
     for entry in fs::read_dir(daemon.path("jobs")).unwrap() {
         let name = entry.unwrap().file_name().into_string().unwrap();
         assert!(name.starts_with("_h_"), "{name}");
