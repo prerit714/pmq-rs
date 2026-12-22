@@ -29,25 +29,13 @@ AI desktop apps work on your repository inside a Linux sandbox. The sandbox can 
 write the repo's files, but it cannot reach your real toolchain, your Docker daemon, your
 devices or your network. pmq-rs bridges that gap with files in the shared folder:
 
-```mermaid
-flowchart LR
-    subgraph sandbox ["Sandbox"]
-        ai["AI assistant"]
-    end
-    subgraph folder ["Shared repo folder: .pmq/"]
-        inbox["inbox.jsonl"]
-        outbox["outbox.jsonl, jobs/"]
-    end
-    subgraph host ["Host"]
-        daemon["pmq-rs"]
-        shell["your shell"]
-    end
-    ai -- "appends a request" --> inbox
-    inbox -- "polled" --> daemon
-    daemon -- "runs it" --> shell
-    daemon -- "writes the result" --> outbox
-    outbox -- "read" --> ai
-```
+<p align="center">
+  <img src="docs/how-it-works.svg" alt="The AI assistant in the sandbox appends requests to inbox.jsonl in the shared folder; pmq-rs on the host polls it, runs each command in your shell and writes results to outbox.jsonl and jobs, which the assistant reads" width="868">
+</p>
+
+The assistant appends a request to `.pmq/inbox.jsonl`. pmq-rs, running on the host, sees
+it, runs the command in your shell and writes the result to `.pmq/outbox.jsonl` and
+`.pmq/jobs/`, where the assistant reads it.
 
 Every request gets exactly one result, matched by `id`. One program, no database, no
 network, no background service.
