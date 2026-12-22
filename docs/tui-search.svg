@@ -1,0 +1,232 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 868.0 618.0" width="868" height="618" role="img" aria-label="pmq-rs — ~/project">
+<style>text{font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono","DejaVu Sans Mono",monospace;font-size:14px;white-space:pre}.b{font-weight:700}.d{opacity:.6}.u{text-decoration:underline}</style>
+<rect x=".5" y=".5" width="867.0" height="617.0" fill="#0d1117" stroke="#30363d"/>
+<rect x="14.0" y="11" width="12" height="12" fill="#ff5f57"/>
+<rect x="34.0" y="11" width="12" height="12" fill="#febc2e"/>
+<rect x="54.0" y="11" width="12" height="12" fill="#28c840"/>
+<text x="434.0" y="22" text-anchor="middle" fill="#8b949e" style="font-size:13px">pmq-rs — ~/project</text>
+<rect x="568.4" y="129.0" width="50.4" height="19" fill="#d29922"/>
+<rect x="299.6" y="300.0" width="109.2" height="19" fill="#c9d1d9"/>
+<rect x="408.8" y="300.0" width="50.4" height="19" fill="#f2cc60"/>
+<rect x="459.2" y="300.0" width="386.4" height="19" fill="#c9d1d9"/>
+<path d="M18.2 53.0V43.5H22.4" fill="none" stroke="#6e7681"/>
+<path d="M22.4 43.5H30.8" fill="none" stroke="#6e7681"/>
+<text x="30.8" y="47.7" textLength="84.0" fill="#6e7681" xml:space="preserve">[1] Status</text>
+<path d="M114.8 43.5H282.8" fill="none" stroke="#6e7681"/>
+<path d="M287.0 53.0V43.5H282.8" fill="none" stroke="#6e7681"/>
+<path d="M295.4 53.0V43.5H299.6" fill="none" stroke="#39c5cf"/>
+<path d="M299.6 43.5H308.0" fill="none" stroke="#39c5cf"/>
+<text x="308.0" y="47.7" textLength="50.4" fill="#39c5cf" class="b" xml:space="preserve">test-1</text>
+<text x="371.0" y="47.7" text-anchor="middle" fill="#6e7681" class="b">·</text>
+<text x="383.6" y="47.7" textLength="50.4" fill="#ff7b72" class="b" xml:space="preserve">failed</text>
+<text x="446.6" y="47.7" text-anchor="middle" fill="#6e7681" class="b">·</text>
+<text x="459.2" y="47.7" textLength="67.2" fill="#39c5cf" class="b" xml:space="preserve">exit 101</text>
+<text x="539.0" y="47.7" text-anchor="middle" fill="#6e7681" class="b">·</text>
+<text x="551.6" y="47.7" textLength="33.6" fill="#39c5cf" class="b" xml:space="preserve">3.5s</text>
+<path d="M585.2 43.5H845.6" fill="none" stroke="#39c5cf"/>
+<path d="M849.8 53.0V43.5H845.6" fill="none" stroke="#39c5cf"/>
+<path d="M18.2 53.0V72.0" fill="none" stroke="#6e7681"/>
+<text x="26.6" y="66.7" text-anchor="middle" fill="#3fb950">■</text>
+<text x="39.2" y="66.7" textLength="58.8" fill="#3fb950" xml:space="preserve">serving</text>
+<text x="114.8" y="66.7" textLength="142.8" fill="#6e7681" xml:space="preserve">epoch 0  up 9m03s</text>
+<path d="M287.0 53.0V72.0" fill="none" stroke="#6e7681"/>
+<path d="M295.4 53.0V72.0" fill="none" stroke="#39c5cf"/>
+<text x="299.6" y="66.7" textLength="100.8" fill="#6e7681" xml:space="preserve">$ cargo test</text>
+<path d="M849.8 53.0V72.0" fill="none" stroke="#39c5cf"/>
+<path d="M18.2 72.0V91.0" fill="none" stroke="#6e7681"/>
+<text x="22.4" y="85.7" textLength="75.6" fill="#58a6ff" xml:space="preserve">2 running</text>
+<text x="106.4" y="85.7" textLength="67.2" fill="#6e7681" xml:space="preserve">2 queued</text>
+<text x="182.0" y="85.7" textLength="50.4" fill="#3fb950" xml:space="preserve">6 done</text>
+<text x="245.0" y="85.7" text-anchor="middle" fill="#6e7681">…</text>
+<path d="M287.0 72.0V91.0" fill="none" stroke="#6e7681"/>
+<path d="M295.4 72.0V91.0" fill="none" stroke="#39c5cf"/>
+<text x="299.6" y="85.7" textLength="134.4" fill="#c9d1d9" xml:space="preserve">running 48 tests</text>
+<path d="M849.8 72.0V91.0" fill="none" stroke="#39c5cf"/>
+<path d="M18.2 91.0V100.5H22.4" fill="none" stroke="#6e7681"/>
+<path d="M22.4 100.5H282.8" fill="none" stroke="#6e7681"/>
+<path d="M287.0 91.0V100.5H282.8" fill="none" stroke="#6e7681"/>
+<path d="M295.4 91.0V110.0" fill="none" stroke="#39c5cf"/>
+<text x="299.6" y="104.7" textLength="252.0" fill="#c9d1d9" xml:space="preserve">test queue::keeps_order ... ok</text>
+<path d="M849.8 91.0V110.0" fill="none" stroke="#39c5cf"/>
+<path d="M18.2 129.0V119.5H22.4" fill="none" stroke="#6e7681"/>
+<path d="M22.4 119.5H30.8" fill="none" stroke="#6e7681"/>
+<text x="30.8" y="123.7" textLength="75.6" fill="#6e7681" xml:space="preserve">[2] Queue</text>
+<path d="M106.4 119.5H282.8" fill="none" stroke="#6e7681"/>
+<path d="M287.0 129.0V119.5H282.8" fill="none" stroke="#6e7681"/>
+<path d="M295.4 110.0V129.0" fill="none" stroke="#39c5cf"/>
+<text x="299.6" y="123.7" textLength="260.4" fill="#c9d1d9" xml:space="preserve">test queue::retries_once ... ok</text>
+<path d="M849.8 110.0V129.0" fill="none" stroke="#39c5cf"/>
+<path d="M18.2 129.0V148.0" fill="none" stroke="#6e7681"/>
+<text x="26.6" y="142.7" text-anchor="middle" fill="#c9d1d9" class="b">▶</text>
+<text x="39.2" y="142.7" textLength="243.6" fill="#c9d1d9" class="b" xml:space="preserve">dev   [bg] npm run dev  3m20s</text>
+<path d="M287.0 129.0V148.0" fill="none" stroke="#6e7681"/>
+<path d="M295.4 129.0V148.0" fill="none" stroke="#39c5cf"/>
+<text x="299.6" y="142.7" textLength="260.4" fill="#c9d1d9" xml:space="preserve">test api::rejects_bad_token ...</text>
+<text x="568.4" y="142.7" textLength="50.4" fill="#0d1117" xml:space="preserve">FAILED</text>
+<path d="M849.8 129.0V148.0" fill="none" stroke="#39c5cf"/>
+<path d="M18.2 148.0V167.0" fill="none" stroke="#6e7681"/>
+<text x="26.6" y="161.7" text-anchor="middle" fill="#58a6ff">▶</text>
+<text x="39.2" y="161.7" textLength="184.8" fill="#c9d1d9" xml:space="preserve">build cargo build --re</text>
+<text x="228.2" y="161.7" text-anchor="middle" fill="#c9d1d9">…</text>
+<text x="240.8" y="161.7" textLength="42.0" fill="#c9d1d9" xml:space="preserve">13.0s</text>
+<path d="M287.0 148.0V167.0" fill="none" stroke="#6e7681"/>
+<path d="M295.4 148.0V167.0" fill="none" stroke="#39c5cf"/>
+<path d="M849.8 148.0V167.0" fill="none" stroke="#39c5cf"/>
+<path d="M18.2 167.0V186.0" fill="none" stroke="#6e7681"/>
+<text x="26.6" y="180.7" text-anchor="middle" fill="#6e7681">·</text>
+<text x="39.2" y="180.7" textLength="142.8" fill="#c9d1d9" xml:space="preserve">bench cargo bench</text>
+<path d="M287.0 167.0V186.0" fill="none" stroke="#6e7681"/>
+<path d="M295.4 167.0V186.0" fill="none" stroke="#39c5cf"/>
+<text x="299.6" y="180.7" textLength="75.6" fill="#c9d1d9" xml:space="preserve">failures:</text>
+<path d="M849.8 167.0V186.0" fill="none" stroke="#39c5cf"/>
+<path d="M18.2 186.0V195.5H22.4" fill="none" stroke="#6e7681"/>
+<path d="M22.4 195.5H224.0" fill="none" stroke="#6e7681"/>
+<text x="224.0" y="199.7" textLength="50.4" fill="#6e7681" xml:space="preserve">1 of 4</text>
+<path d="M274.4 195.5H282.8" fill="none" stroke="#6e7681"/>
+<path d="M287.0 186.0V195.5H282.8" fill="none" stroke="#6e7681"/>
+<path d="M295.4 186.0V205.0" fill="none" stroke="#39c5cf"/>
+<path d="M849.8 186.0V205.0" fill="none" stroke="#39c5cf"/>
+<path d="M18.2 224.0V214.5H22.4" fill="none" stroke="#6e7681"/>
+<path d="M22.4 214.5H30.8" fill="none" stroke="#6e7681"/>
+<text x="30.8" y="218.7" textLength="92.4" fill="#6e7681" xml:space="preserve">[3] History</text>
+<path d="M123.2 214.5H282.8" fill="none" stroke="#6e7681"/>
+<path d="M287.0 224.0V214.5H282.8" fill="none" stroke="#6e7681"/>
+<path d="M295.4 205.0V224.0" fill="none" stroke="#39c5cf"/>
+<text x="299.6" y="218.7" textLength="327.6" fill="#c9d1d9" xml:space="preserve">---- api::rejects_bad_token stdout ----</text>
+<path d="M849.8 205.0V224.0" fill="none" stroke="#39c5cf"/>
+<path d="M18.2 224.0V243.0" fill="none" stroke="#6e7681"/>
+<text x="26.6" y="237.7" text-anchor="middle" fill="#3fb950">✓</text>
+<text x="39.2" y="237.7" textLength="243.6" fill="#c9d1d9" xml:space="preserve">test-2  cargo test       3.5s</text>
+<path d="M287.0 224.0V243.0" fill="none" stroke="#6e7681"/>
+<path d="M295.4 224.0V243.0" fill="none" stroke="#39c5cf"/>
+<text x="299.6" y="237.7" textLength="268.8" fill="#c9d1d9" xml:space="preserve">assertion `left == right` failed</text>
+<path d="M849.8 224.0V243.0" fill="none" stroke="#39c5cf"/>
+<path d="M18.2 243.0V262.0" fill="none" stroke="#6e7681"/>
+<text x="26.6" y="256.7" text-anchor="middle" fill="#d29922">⊘</text>
+<text x="39.2" y="256.7" textLength="184.8" fill="#c9d1d9" xml:space="preserve">migrate npm run db:mig</text>
+<text x="228.2" y="256.7" text-anchor="middle" fill="#c9d1d9">…</text>
+<text x="249.2" y="256.7" textLength="33.6" fill="#c9d1d9" xml:space="preserve">2.1s</text>
+<path d="M287.0 243.0V262.0" fill="none" stroke="#6e7681"/>
+<path d="M295.4 243.0V262.0" fill="none" stroke="#39c5cf"/>
+<text x="316.4" y="256.7" textLength="75.6" fill="#c9d1d9" xml:space="preserve">left: 200</text>
+<path d="M849.8 243.0V262.0" fill="none" stroke="#39c5cf"/>
+<path d="M18.2 262.0V281.0" fill="none" stroke="#6e7681"/>
+<text x="26.6" y="275.7" text-anchor="middle" fill="#3fb950">✓</text>
+<text x="39.2" y="275.7" textLength="184.8" fill="#c9d1d9" xml:space="preserve">docker  docker compose</text>
+<text x="228.2" y="275.7" text-anchor="middle" fill="#c9d1d9">…</text>
+<text x="240.8" y="275.7" textLength="42.0" fill="#c9d1d9" xml:space="preserve">14.7s</text>
+<path d="M287.0 262.0V281.0" fill="none" stroke="#6e7681"/>
+<path d="M295.4 262.0V281.0" fill="none" stroke="#39c5cf"/>
+<text x="308.0" y="275.7" textLength="84.0" fill="#c9d1d9" xml:space="preserve">right: 401</text>
+<path d="M849.8 262.0V281.0" fill="none" stroke="#39c5cf"/>
+<path d="M18.2 281.0V300.0" fill="none" stroke="#6e7681"/>
+<text x="26.6" y="294.7" text-anchor="middle" fill="#3fb950">✓</text>
+<text x="39.2" y="294.7" textLength="184.8" fill="#c9d1d9" xml:space="preserve">psql    psql -c 'selec</text>
+<text x="228.2" y="294.7" text-anchor="middle" fill="#c9d1d9">…</text>
+<text x="249.2" y="294.7" textLength="33.6" fill="#c9d1d9" xml:space="preserve">96ms</text>
+<path d="M287.0 281.0V300.0" fill="none" stroke="#6e7681"/>
+<path d="M295.4 281.0V300.0" fill="none" stroke="#39c5cf"/>
+<path d="M849.8 281.0V300.0" fill="none" stroke="#39c5cf"/>
+<path d="M18.2 300.0V319.0" fill="none" stroke="#6e7681"/>
+<text x="26.6" y="313.7" text-anchor="middle" fill="#d29922">◷</text>
+<text x="39.2" y="313.7" textLength="184.8" fill="#c9d1d9" xml:space="preserve">e2e     npm run test:e</text>
+<text x="228.2" y="313.7" text-anchor="middle" fill="#c9d1d9">…</text>
+<text x="240.8" y="313.7" textLength="42.0" fill="#c9d1d9" xml:space="preserve">5m00s</text>
+<path d="M287.0 300.0V319.0" fill="none" stroke="#6e7681"/>
+<path d="M295.4 300.0V319.0" fill="none" stroke="#39c5cf"/>
+<text x="299.6" y="313.7" textLength="100.8" fill="#0d1117" xml:space="preserve">test result:</text>
+<text x="408.8" y="313.7" textLength="50.4" fill="#0d1117" class="b" xml:space="preserve">FAILED</text>
+<text x="459.2" y="313.7" textLength="336.0" fill="#0d1117" xml:space="preserve">. 47 passed; 1 failed; finished in 3.21s</text>
+<path d="M849.8 300.0V319.0" fill="none" stroke="#39c5cf"/>
+<path d="M18.2 319.0V338.0" fill="none" stroke="#6e7681"/>
+<text x="26.6" y="332.7" text-anchor="middle" fill="#c9d1d9" class="b">✗</text>
+<text x="39.2" y="332.7" textLength="243.6" fill="#c9d1d9" class="b" xml:space="preserve">test-1  cargo test       3.5s</text>
+<path d="M287.0 319.0V338.0" fill="none" stroke="#6e7681"/>
+<path d="M295.4 319.0V338.0" fill="none" stroke="#39c5cf"/>
+<path d="M849.8 319.0V338.0" fill="none" stroke="#39c5cf"/>
+<path d="M18.2 338.0V357.0" fill="none" stroke="#6e7681"/>
+<text x="26.6" y="351.7" text-anchor="middle" fill="#3fb950">✓</text>
+<text x="39.2" y="351.7" textLength="184.8" fill="#c9d1d9" xml:space="preserve">lint    cargo clippy -</text>
+<text x="228.2" y="351.7" text-anchor="middle" fill="#c9d1d9">…</text>
+<text x="249.2" y="351.7" textLength="33.6" fill="#c9d1d9" xml:space="preserve">8.2s</text>
+<path d="M287.0 338.0V357.0" fill="none" stroke="#6e7681"/>
+<path d="M295.4 338.0V357.0" fill="none" stroke="#39c5cf"/>
+<path d="M849.8 338.0V357.0" fill="none" stroke="#39c5cf"/>
+<path d="M18.2 357.0V376.0" fill="none" stroke="#6e7681"/>
+<text x="26.6" y="370.7" text-anchor="middle" fill="#3fb950">✓</text>
+<text x="39.2" y="370.7" textLength="184.8" fill="#c9d1d9" xml:space="preserve">fmt     cargo fmt --ch</text>
+<text x="228.2" y="370.7" text-anchor="middle" fill="#c9d1d9">…</text>
+<text x="240.8" y="370.7" textLength="42.0" fill="#c9d1d9" xml:space="preserve">412ms</text>
+<path d="M287.0 357.0V376.0" fill="none" stroke="#6e7681"/>
+<path d="M295.4 357.0V376.0" fill="none" stroke="#39c5cf"/>
+<path d="M849.8 357.0V376.0" fill="none" stroke="#39c5cf"/>
+<path d="M18.2 376.0V395.0" fill="none" stroke="#6e7681"/>
+<text x="26.6" y="389.7" text-anchor="middle" fill="#3fb950">✓</text>
+<text x="39.2" y="389.7" textLength="184.8" fill="#c9d1d9" xml:space="preserve">status  git status --s</text>
+<text x="228.2" y="389.7" text-anchor="middle" fill="#c9d1d9">…</text>
+<text x="249.2" y="389.7" textLength="33.6" fill="#c9d1d9" xml:space="preserve">38ms</text>
+<path d="M287.0 376.0V395.0" fill="none" stroke="#6e7681"/>
+<path d="M295.4 376.0V395.0" fill="none" stroke="#39c5cf"/>
+<path d="M849.8 376.0V395.0" fill="none" stroke="#39c5cf"/>
+<path d="M18.2 395.0V414.0" fill="none" stroke="#6e7681"/>
+<path d="M287.0 395.0V414.0" fill="none" stroke="#6e7681"/>
+<path d="M295.4 395.0V414.0" fill="none" stroke="#39c5cf"/>
+<path d="M849.8 395.0V414.0" fill="none" stroke="#39c5cf"/>
+<path d="M18.2 414.0V433.0" fill="none" stroke="#6e7681"/>
+<path d="M287.0 414.0V433.0" fill="none" stroke="#6e7681"/>
+<path d="M295.4 414.0V433.0" fill="none" stroke="#39c5cf"/>
+<path d="M849.8 414.0V433.0" fill="none" stroke="#39c5cf"/>
+<path d="M18.2 433.0V452.0" fill="none" stroke="#6e7681"/>
+<path d="M287.0 433.0V452.0" fill="none" stroke="#6e7681"/>
+<path d="M295.4 433.0V452.0" fill="none" stroke="#39c5cf"/>
+<path d="M849.8 433.0V452.0" fill="none" stroke="#39c5cf"/>
+<path d="M18.2 452.0V471.0" fill="none" stroke="#6e7681"/>
+<path d="M287.0 452.0V471.0" fill="none" stroke="#6e7681"/>
+<path d="M295.4 452.0V471.0" fill="none" stroke="#39c5cf"/>
+<path d="M849.8 452.0V471.0" fill="none" stroke="#39c5cf"/>
+<path d="M18.2 471.0V480.5H22.4" fill="none" stroke="#6e7681"/>
+<path d="M22.4 480.5H224.0" fill="none" stroke="#6e7681"/>
+<text x="224.0" y="484.7" textLength="50.4" fill="#6e7681" xml:space="preserve">6 of 9</text>
+<path d="M274.4 480.5H282.8" fill="none" stroke="#6e7681"/>
+<path d="M287.0 471.0V480.5H282.8" fill="none" stroke="#6e7681"/>
+<path d="M295.4 471.0V490.0" fill="none" stroke="#39c5cf"/>
+<path d="M849.8 471.0V490.0" fill="none" stroke="#39c5cf"/>
+<path d="M18.2 509.0V499.5H22.4" fill="none" stroke="#6e7681"/>
+<path d="M22.4 499.5H30.8" fill="none" stroke="#6e7681"/>
+<text x="30.8" y="503.7" textLength="84.0" fill="#6e7681" xml:space="preserve">[4] Events</text>
+<path d="M114.8 499.5H282.8" fill="none" stroke="#6e7681"/>
+<path d="M287.0 509.0V499.5H282.8" fill="none" stroke="#6e7681"/>
+<path d="M295.4 490.0V509.0" fill="none" stroke="#39c5cf"/>
+<path d="M849.8 490.0V509.0" fill="none" stroke="#39c5cf"/>
+<path d="M18.2 509.0V528.0" fill="none" stroke="#6e7681"/>
+<text x="22.4" y="522.7" textLength="226.8" fill="#6e7681" xml:space="preserve">09:46:39 INFO  command_done</text>
+<text x="278.6" y="522.7" text-anchor="middle" fill="#6e7681">…</text>
+<path d="M287.0 509.0V528.0" fill="none" stroke="#6e7681"/>
+<path d="M295.4 509.0V528.0" fill="none" stroke="#39c5cf"/>
+<path d="M849.8 509.0V528.0" fill="none" stroke="#39c5cf"/>
+<path d="M18.2 528.0V547.0" fill="none" stroke="#6e7681"/>
+<text x="22.4" y="541.7" textLength="235.2" fill="#6e7681" xml:space="preserve">09:46:43 INFO  command_start</text>
+<text x="278.6" y="541.7" text-anchor="middle" fill="#6e7681">…</text>
+<path d="M287.0 528.0V547.0" fill="none" stroke="#6e7681"/>
+<path d="M295.4 528.0V547.0" fill="none" stroke="#39c5cf"/>
+<path d="M849.8 528.0V547.0" fill="none" stroke="#39c5cf"/>
+<path d="M18.2 547.0V566.0" fill="none" stroke="#6e7681"/>
+<text x="22.4" y="560.7" textLength="235.2" fill="#c9d1d9" class="b" xml:space="preserve">09:49:50 INFO  command_start</text>
+<text x="278.6" y="560.7" text-anchor="middle" fill="#c9d1d9" class="b">…</text>
+<path d="M287.0 547.0V566.0" fill="none" stroke="#6e7681"/>
+<path d="M295.4 547.0V566.0" fill="none" stroke="#39c5cf"/>
+<path d="M849.8 547.0V566.0" fill="none" stroke="#39c5cf"/>
+<path d="M18.2 566.0V575.5H22.4" fill="none" stroke="#6e7681"/>
+<path d="M22.4 575.5H207.2" fill="none" stroke="#6e7681"/>
+<text x="207.2" y="579.7" textLength="67.2" fill="#6e7681" xml:space="preserve">12 of 12</text>
+<path d="M274.4 575.5H282.8" fill="none" stroke="#6e7681"/>
+<path d="M287.0 566.0V575.5H282.8" fill="none" stroke="#6e7681"/>
+<path d="M295.4 566.0V575.5H299.6" fill="none" stroke="#39c5cf"/>
+<path d="M299.6 575.5H526.4" fill="none" stroke="#39c5cf"/>
+<text x="526.4" y="579.7" textLength="92.4" fill="#39c5cf" class="b" xml:space="preserve">/FAILED (2)</text>
+<text x="635.6" y="579.7" textLength="75.6" fill="#d29922" class="b" xml:space="preserve">f follows</text>
+<text x="728.0" y="579.7" textLength="109.2" fill="#39c5cf" class="b" xml:space="preserve">line 13 of 13</text>
+<path d="M837.2 575.5H845.6" fill="none" stroke="#39c5cf"/>
+<path d="M849.8 566.0V575.5H845.6" fill="none" stroke="#39c5cf"/>
+<text x="22.4" y="598.7" textLength="75.6" fill="#d29922" xml:space="preserve">2 matches</text>
+</svg>

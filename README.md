@@ -1,37 +1,81 @@
-# pmq-rs
+<h1 align="center">pmq-rs</h1>
 
-[![ci](https://github.com/prerit714/pmq-rs/actions/workflows/ci.yml/badge.svg)](https://github.com/prerit714/pmq-rs/actions/workflows/ci.yml)
+<p align="center">
+  <b>Run commands on your host machine from a sandbox that can only touch files.</b>
+</p>
 
-Run commands on your host machine from a sandbox that can only touch files.
+<p align="center">
+  <a href="https://github.com/prerit714/pmq-rs/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/prerit714/pmq-rs/ci.yml?branch=main&label=ci&style=flat-square" alt="ci"></a>
+  <img src="https://img.shields.io/badge/rust-1.89%2B-orange?logo=rust&style=flat-square" alt="Rust 1.89 or later">
+  <img src="https://img.shields.io/badge/platform-linux%20%7C%20macOS%20%7C%20windows-informational?style=flat-square" alt="Linux, macOS and Windows">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue?style=flat-square" alt="MIT licence"></a>
+</p>
+
+<p align="center">
+  <img src="docs/tui.svg" alt="The pmq-rs TUI: the status, queue, history and events panels on the left, the output of a running build on the right" width="868">
+</p>
+
+<p align="center">
+  <a href="#install">Install</a> ·
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#the-tui">The TUI</a> ·
+  <a href="#commands">Commands</a> ·
+  <a href="#giving-it-to-an-ai-assistant">For AI assistants</a> ·
+  <a href="#protocol">Protocol</a> ·
+  <a href="#speed">Speed</a>
+</p>
 
 AI desktop apps work on your repository inside a Linux sandbox. The sandbox can read and
 write the repo's files, but it cannot reach your real toolchain, your Docker daemon, your
 devices or your network. pmq-rs bridges that gap with files in the shared folder:
 
-```
-        sandbox                    shared repo folder                    host
-  ┌────────────────┐   append   ┌────────────────────┐    poll    ┌──────────────┐
-  │  AI assistant  │ ─────────▶ │ .pmq/inbox.jsonl   │ ─────────▶ │              │
-  │                │            │                    │            │    pmq-rs    │
-  │                │ ◀───────── │ .pmq/outbox.jsonl  │ ◀───────── │   (shell)    │
-  └────────────────┘    read    │ .pmq/jobs/…        │   write    └──────────────┘
-                                └────────────────────┘
+```mermaid
+flowchart LR
+    subgraph sandbox ["Sandbox"]
+        ai["AI assistant"]
+    end
+    subgraph folder ["Shared repo folder: .pmq/"]
+        inbox["inbox.jsonl"]
+        outbox["outbox.jsonl, jobs/"]
+    end
+    subgraph host ["Host"]
+        daemon["pmq-rs"]
+        shell["your shell"]
+    end
+    ai -- "appends a request" --> inbox
+    inbox -- "polled" --> daemon
+    daemon -- "runs it" --> shell
+    daemon -- "writes the result" --> outbox
+    outbox -- "read" --> ai
 ```
 
 Every request gets exactly one result, matched by `id`. One program, no database, no
 network, no background service.
 
+> [!WARNING]
+> pmq-rs executes whatever is written to the inbox, with your user's permissions. It is a
+> deliberate hole in the sandbox. Only run it against a folder shared with a sandbox you
+> would trust with your shell, stop it when you are done, and consider `--approve`, which
+> makes every command wait for your yes.
+
+## Why pmq-rs
+
 pmq-rs is [pmq](https://github.com/prerit714/pmq) written again from scratch in Rust
 (tokio, clap, ratatui, serde). It speaks the same protocol and keeps the same files, so a
-caller of one works with the other. It adds what cost an assistant the most time with pmq:
-waiting with a limit, reading output without waiting, script files that need no quoting,
-stdout and stderr apart, environment presets and running commands side by side. See
-[What is new](#what-is-new-compared-with-pmq) and [Speed](#speed).
+caller of one works with the other.
 
-> **Security.** pmq-rs executes whatever is written to the inbox, with your user's
-> permissions. It is a deliberate hole in the sandbox. Only run it against a folder shared
-> with a sandbox you would trust with your shell, stop it when you are done, and consider
-> `--approve`, which makes every command wait for your yes.
+- **Fast.** A command comes back about 3 ms after it is sent, where pmq takes 250 ms. The
+  program is 2.6 MB and starts in under 2 ms. See [Speed](#speed).
+- **Waits that fit a tool's time limit.** `wait ID --timeout 170s` returns the moment the
+  job ends, or says it is still running and lets you wait again.
+- **No quoting.** `run -f build.sh` sends a script as data; the host runs it from a file.
+- **A TUI with vim keys.** Counts, visual mode, search, a command line, the mouse.
+- **Nothing assumed.** The helper script, the install scripts and the daemon check for
+  every tool they use and name the one that is missing.
+- **Tested where it runs.** Linux, macOS and Windows on every push, with the TUI drawn at
+  every window size from 1×1 to 120×50.
+
+[What is new compared with pmq](#what-is-new-compared-with-pmq) has the whole list.
 
 ## Install
 
@@ -100,35 +144,35 @@ output is followed with `--follow`.
 like lazygit: numbered panels on the left, a main view on the right, one line of keys at
 the bottom.
 
-```
-╭─[1] Status───────────────────────────╮╭─build · started · 12.4s──────────────────────╮
-│● serving  epoch 0  up 3m07s          ││$ cargo build --release                       │
-│2 running 2 queued 6 done 4 failed    ││   Compiling pmq-rs v0.1.0                    │
-╰──────────────────────────────────────╯│   Compiling ratatui v0.30.0                  │
-╭─[2] Queue────────────────────────────╮│warning: unused variable: `x`                 │
-│▶ build cargo build --release    12.4s││                                              │
-│▶ serve [bg] npm run dev          3m02s││                                              │
-│· tests cargo test                    ││                                              │
-╰───────────────────────────────1 of 3─╯│                                              │
-╭─[3] History──────────────────────────╮│                                              │
-│✗ lint  cargo clippy              1.2s││                                              │
-│✓ fmt   cargo fmt --check         340ms││                                              │
-╰───────────────────────────────1 of 9─╯│                                              │
-╭─[4] Events───────────────────────────╮│                                              │
-│12:00:20 INFO  command_done   id=fmt… ││                                              │
-╰─────────────────────────────20 of 20─╯╰──────────────────────────────────────────────╯
- dd cancel  r run again  y copy  l enter view  tab panel  / filter    ? keys  q ZZ quit
-```
-
 - **Status** is the daemon: serving or paused, approval on or off, the epoch, counts.
 - **Queue** holds what is waiting or running, oldest first. **History** holds what has
   ended, newest first. **Events** is the log.
 - The **main view** shows the selected request: its output as it grows, or, for a request
   that waits for approval, everything it would do.
 
-The window can be any size. Below 80 columns the views are stacked, in a short window one
-view is shown at a time, and below 30×10 it says the window is too small. `+` and `_`
-zoom the focused view.
+**Read output like a file.** `l` enters the main view, which is a read-only vim buffer:
+`j` `k` `gg` `G`, `ctrl+d` `ctrl+u`, `/` to search, `n` and `N` for the next match, `V` to
+select lines and `y` to copy them.
+
+<p align="center">
+  <img src="docs/tui-search.svg" alt="A failed test run in the main view, with both matches of a search for FAILED highlighted" width="868">
+</p>
+
+**See everything before you say yes.** With `--approve`, a request waits until you press
+`space` (run it) or `dd` (reject it). The main view shows its options and the whole
+script, numbered.
+
+<p align="center">
+  <img src="docs/tui-approve.svg" alt="A deploy script waiting for approval: its preset, its time limit and every line of the script are shown" width="868">
+</p>
+
+**Any window size.** Below 80 columns the views are stacked, in a short window one view is
+shown at a time, and below 30×10 it says the window is too small. `+` and `_` zoom the
+focused view.
+
+<p align="center">
+  <img src="docs/tui-small.svg" alt="The same TUI in a window of 46 by 16 cells, its four panels stacked" width="414">
+</p>
 
 ### Keys
 
@@ -136,7 +180,14 @@ Keys follow vim. A number before a key is a count: `3j` moves three rows, `4G` g
 row four, `3dd` cancels three requests. `V` selects several rows, or several lines of
 output, and `d`, `y`, `r` or `space` then act on all of them. After a prefix such as `g`,
 `y`, `z` or `ctrl+w`, the bottom line lists what can follow. `?` lists every key that
-applies where you are.
+applies where you are, and `/` filters that list:
+
+<p align="center">
+  <img src="docs/tui-keys.svg" alt="The key menu, opened with a question mark: each key and what it does" width="868">
+</p>
+
+<details>
+<summary><b>Every key, as a table</b></summary>
 
 <!-- keys:start -->
 | Key | What it does | Where |
@@ -196,6 +247,8 @@ applies where you are.
 | `q ZZ` | quit | everywhere |
 | `ZQ` | quit without asking | everywhere |
 <!-- keys:end -->
+
+</details>
 
 `^W` is `ctrl+w`. The arrow keys, `home`, `end`, `pgup` and `pgdown` work where `h j k l`,
 `gg`, `G`, `ctrl+b` and `ctrl+f` do, and `x` does what `dd` does. The mouse works too: a
@@ -626,6 +679,7 @@ cargo fmt --check
 cargo clippy --all-targets -- -D warnings
 cargo run --release --example bench          # the numbers under Speed
 UPDATE_SNAPSHOTS=1 cargo test --test tui     # after a deliberate change to the screen or the keys
+cargo run --example screenshots              # draw the pictures in docs/ again
 ```
 
 The tests start real daemons that run real commands in temporary folders, and say which
@@ -644,6 +698,7 @@ window, the selected row in sight, nothing wider than the window.
 | `src/mcp.rs` | the MCP server |
 | `src/tui/` | the TUI: `model` (state), `keys` (every key), `command` (`:`), `pager` (the main view's text), `view` (drawing) |
 | `assets/pmq.sh` | the helper script the daemon installs |
+| `examples/` | `bench` measures speed; `screenshots` draws the real TUI as the SVG pictures in `docs/` |
 
 ## Licence
 

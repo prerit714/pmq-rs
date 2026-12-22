@@ -235,7 +235,7 @@ fn check(ui: &Ui, what: &str) {
             let at = |x: u16, y: u16| buffer[(x, y)].symbol().to_string();
             assert_eq!(
                 (at(area.x, area.y), at(right, area.y), at(area.x, bottom), at(right, bottom)),
-                ("╭".to_string(), "╮".to_string(), "╰".to_string(), "╯".to_string()),
+                ("┌".to_string(), "┐".to_string(), "└".to_string(), "┘".to_string()),
                 "{what}: corners of {name}"
             );
             for y in area.y + 1..bottom {
@@ -288,7 +288,7 @@ fn the_panels_show_the_daemons_state() {
         "[2] Queue",
         "[3] History",
         "[4] Events",
-        "● serving",
+        "■ serving",
         "no requests yet",
         "nothing waiting or running",
         "nothing finished yet",

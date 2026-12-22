@@ -246,6 +246,25 @@ impl Canvas<'_> {
         used
     }
 
+    /// Like `put_spans`, but when not everything fits, only whole spans are
+    /// written and an ellipsis stands for the rest: nothing is cut mid-word.
+    fn put_spans_cut(&mut self, x: u16, y: u16, max: usize, spans: &[(String, Style)]) {
+        let needed: usize = spans.iter().map(|(text, _)| cells(text)).sum();
+        if needed <= max || max == 0 {
+            self.put_spans(x, y, max, spans);
+            return;
+        }
+        let mut used = 0;
+        for (text, style) in spans {
+            if used + cells(text) + 1 > max {
+                break;
+            }
+            used += self.put(x + used as u16, y, max - used, text, *style) as usize;
+        }
+        let ellipsis = self.paint.dim();
+        self.put(x + used as u16, y, 1, "…", ellipsis);
+    }
+
     /// Fills a row of cells with a style, keeping what is written there.
     fn tint(&mut self, x: u16, y: u16, width: u16, style: Style) {
         for column in x..(x + width).min(self.width) {
@@ -277,13 +296,13 @@ impl Canvas<'_> {
         let inner = (at.w - 2) as usize;
         let (right, bottom) = (at.x + at.w - 1, at.y + at.h - 1);
         let dashes = "─".repeat(inner);
-        self.put(at.x, at.y, 1, "╭", edge);
+        self.put(at.x, at.y, 1, "┌", edge);
         self.put(at.x + 1, at.y, inner, &dashes, edge);
-        self.put(right, at.y, 1, "╮", edge);
+        self.put(right, at.y, 1, "┐", edge);
         self.put_spans(at.x + 2, at.y, inner.saturating_sub(2), title);
-        self.put(at.x, bottom, 1, "╰", edge);
+        self.put(at.x, bottom, 1, "└", edge);
         self.put(at.x + 1, bottom, inner, &dashes, edge);
-        self.put(right, bottom, 1, "╯", edge);
+        self.put(right, bottom, 1, "┘", edge);
         let room = inner.saturating_sub(2);
         let wanted: usize = foot.iter().map(|(text, _)| cells(text)).sum();
         if wanted > 0 && room > 0 {
@@ -355,15 +374,16 @@ fn draw_panel(canvas: &mut Canvas, model: &Model, panel: usize) {
             if model.state.paused {
                 state.push((" PAUSED ".to_string(), paint.warn()));
             } else {
-                state.push(("● serving".to_string(), paint.status(Status::Done)));
+                state.push(("■ serving".to_string(), paint.status(Status::Done)));
             }
             if model.state.approve {
                 state.push((" ".to_string(), Style::new()));
                 state.push((" APPROVE ".to_string(), paint.warn()));
             }
             let up = uptime(model.now.duration_since(model.started).unwrap_or_default());
-            state.push((format!("  epoch {}  up {up}", model.state.epoch), paint.dim()));
-            canvas.put_spans(x, top_y, inner, &state);
+            state.push((format!("  epoch {}", model.state.epoch), paint.dim()));
+            state.push((format!("  up {up}"), paint.dim()));
+            canvas.put_spans_cut(x, top_y, inner, &state);
             let groups: [(&str, &[Status]); 6] = [
                 ("running", &[Status::Started]),
                 ("pending", &[Status::Pending]),
@@ -386,7 +406,7 @@ fn draw_panel(canvas: &mut Canvas, model: &Model, panel: usize) {
                 counts.push(("no requests yet".to_string(), paint.dim()));
             }
             if at.h > 3 {
-                canvas.put_spans(x, top_y + 1, inner, &counts);
+                canvas.put_spans_cut(x, top_y + 1, inner, &counts);
             }
         }
         QUEUE | HISTORY => {

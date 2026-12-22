@@ -1,0 +1,239 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 868.0 618.0" width="868" height="618" role="img" aria-label="pmq-rs — ~/project">
+<style>text{font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono","DejaVu Sans Mono",monospace;font-size:14px;white-space:pre}.b{font-weight:700}.d{opacity:.6}.u{text-decoration:underline}</style>
+<rect x=".5" y=".5" width="867.0" height="617.0" fill="#0d1117" stroke="#30363d"/>
+<rect x="14.0" y="11" width="12" height="12" fill="#ff5f57"/>
+<rect x="34.0" y="11" width="12" height="12" fill="#febc2e"/>
+<rect x="54.0" y="11" width="12" height="12" fill="#28c840"/>
+<text x="434.0" y="22" text-anchor="middle" fill="#8b949e" style="font-size:13px">pmq-rs — ~/project</text>
+<rect x="173.6" y="72.0" width="520.8" height="19" fill="#c9d1d9"/>
+<rect x="22.4" y="129.0" width="142.8" height="19" fill="#c9d1d9"/>
+<path d="M18.2 53.0V43.5H22.4" fill="none" stroke="#6e7681"/>
+<path d="M22.4 43.5H30.8" fill="none" stroke="#6e7681"/>
+<text x="30.8" y="47.7" textLength="84.0" fill="#6e7681" xml:space="preserve">[1] Status</text>
+<path d="M114.8 43.5H282.8" fill="none" stroke="#6e7681"/>
+<path d="M287.0 53.0V43.5H282.8" fill="none" stroke="#6e7681"/>
+<path d="M295.4 53.0V43.5H299.6" fill="none" stroke="#6e7681"/>
+<path d="M299.6 43.5H308.0" fill="none" stroke="#6e7681"/>
+<text x="308.0" y="47.7" textLength="25.2" fill="#6e7681" class="b" xml:space="preserve">dev</text>
+<text x="345.8" y="47.7" text-anchor="middle" fill="#6e7681">·</text>
+<text x="358.4" y="47.7" textLength="58.8" fill="#58a6ff" xml:space="preserve">started</text>
+<text x="429.8" y="47.7" text-anchor="middle" fill="#6e7681">·</text>
+<text x="442.4" y="47.7" textLength="42.0" fill="#6e7681" xml:space="preserve">3m20s</text>
+<text x="497.0" y="47.7" text-anchor="middle" fill="#6e7681">·</text>
+<text x="509.6" y="47.7" textLength="84.0" fill="#6e7681" xml:space="preserve">background</text>
+<path d="M593.6 43.5H845.6" fill="none" stroke="#6e7681"/>
+<path d="M849.8 53.0V43.5H845.6" fill="none" stroke="#6e7681"/>
+<path d="M18.2 53.0V72.0" fill="none" stroke="#6e7681"/>
+<text x="26.6" y="66.7" text-anchor="middle" fill="#3fb950">■</text>
+<text x="39.2" y="66.7" textLength="58.8" fill="#3fb950" xml:space="preserve">serving</text>
+<text x="114.8" y="66.7" textLength="42.0" fill="#6e7681" xml:space="preserve">epoch</text>
+<path d="M169.4 72.0V62.5H173.6" fill="none" stroke="#39c5cf"/>
+<path d="M173.6 62.5H182.0" fill="none" stroke="#39c5cf"/>
+<text x="182.0" y="66.7" textLength="33.6" fill="#39c5cf" class="b" xml:space="preserve">Keys</text>
+<path d="M215.6 62.5H694.4" fill="none" stroke="#39c5cf"/>
+<path d="M698.6 72.0V62.5H694.4" fill="none" stroke="#39c5cf"/>
+<path d="M849.8 53.0V72.0" fill="none" stroke="#6e7681"/>
+<path d="M18.2 72.0V91.0" fill="none" stroke="#6e7681"/>
+<text x="22.4" y="85.7" textLength="75.6" fill="#58a6ff" xml:space="preserve">2 running</text>
+<text x="106.4" y="85.7" textLength="58.8" fill="#6e7681" xml:space="preserve">2 queue</text>
+<path d="M169.4 72.0V91.0" fill="none" stroke="#39c5cf"/>
+<text x="182.0" y="85.7" textLength="134.4" fill="#0d1117" xml:space="preserve">dd        cancel</text>
+<path d="M698.6 72.0V91.0" fill="none" stroke="#39c5cf"/>
+<path d="M849.8 72.0V91.0" fill="none" stroke="#6e7681"/>
+<path d="M18.2 91.0V100.5H22.4" fill="none" stroke="#6e7681"/>
+<path d="M22.4 100.5H165.2" fill="none" stroke="#6e7681"/>
+<path d="M169.4 91.0V110.0" fill="none" stroke="#39c5cf"/>
+<text x="186.2" y="104.7" text-anchor="middle" fill="#39c5cf">r</text>
+<text x="266.0" y="104.7" textLength="75.6" fill="#c9d1d9" xml:space="preserve">run again</text>
+<path d="M698.6 91.0V110.0" fill="none" stroke="#39c5cf"/>
+<path d="M849.8 91.0V110.0" fill="none" stroke="#6e7681"/>
+<path d="M18.2 129.0V119.5H22.4" fill="none" stroke="#39c5cf"/>
+<path d="M22.4 119.5H30.8" fill="none" stroke="#39c5cf"/>
+<text x="30.8" y="123.7" textLength="75.6" fill="#39c5cf" class="b" xml:space="preserve">[2] Queue</text>
+<path d="M106.4 119.5H165.2" fill="none" stroke="#39c5cf"/>
+<path d="M169.4 110.0V129.0" fill="none" stroke="#39c5cf"/>
+<text x="186.2" y="123.7" text-anchor="middle" fill="#39c5cf">R</text>
+<text x="266.0" y="123.7" textLength="243.6" fill="#c9d1d9" xml:space="preserve">edit the command, then run it</text>
+<path d="M698.6 110.0V129.0" fill="none" stroke="#39c5cf"/>
+<path d="M849.8 110.0V129.0" fill="none" stroke="#6e7681"/>
+<path d="M18.2 129.0V148.0" fill="none" stroke="#39c5cf"/>
+<text x="26.6" y="142.7" text-anchor="middle" fill="#0d1117">▶</text>
+<text x="39.2" y="142.7" textLength="117.6" fill="#0d1117" xml:space="preserve">dev   [bg] npm</text>
+<path d="M169.4 129.0V148.0" fill="none" stroke="#39c5cf"/>
+<text x="186.2" y="142.7" text-anchor="middle" fill="#39c5cf">y</text>
+<text x="266.0" y="142.7" textLength="168.0" fill="#c9d1d9" xml:space="preserve">copy: yy yc yi yo yp</text>
+<path d="M698.6 129.0V148.0" fill="none" stroke="#39c5cf"/>
+<path d="M849.8 129.0V148.0" fill="none" stroke="#6e7681"/>
+<path d="M18.2 148.0V167.0" fill="none" stroke="#39c5cf"/>
+<text x="26.6" y="161.7" text-anchor="middle" fill="#58a6ff">▶</text>
+<text x="39.2" y="161.7" textLength="126.0" fill="#c9d1d9" xml:space="preserve">build cargo bui</text>
+<path d="M169.4 148.0V167.0" fill="none" stroke="#39c5cf"/>
+<text x="182.0" y="161.7" textLength="16.8" fill="#39c5cf" xml:space="preserve">yy</text>
+<text x="266.0" y="161.7" textLength="134.4" fill="#c9d1d9" xml:space="preserve">copy the command</text>
+<path d="M698.6 148.0V167.0" fill="none" stroke="#39c5cf"/>
+<path d="M849.8 148.0V167.0" fill="none" stroke="#6e7681"/>
+<path d="M18.2 167.0V186.0" fill="none" stroke="#39c5cf"/>
+<text x="26.6" y="180.7" text-anchor="middle" fill="#6e7681">·</text>
+<text x="39.2" y="180.7" textLength="126.0" fill="#c9d1d9" xml:space="preserve">bench cargo ben</text>
+<path d="M169.4 167.0V186.0" fill="none" stroke="#39c5cf"/>
+<text x="182.0" y="180.7" textLength="16.8" fill="#39c5cf" xml:space="preserve">yc</text>
+<text x="266.0" y="180.7" textLength="134.4" fill="#c9d1d9" xml:space="preserve">copy the command</text>
+<path d="M698.6 167.0V186.0" fill="none" stroke="#39c5cf"/>
+<path d="M849.8 167.0V186.0" fill="none" stroke="#6e7681"/>
+<path d="M18.2 186.0V205.0" fill="none" stroke="#39c5cf"/>
+<text x="26.6" y="199.7" text-anchor="middle" fill="#6e7681">·</text>
+<text x="39.2" y="199.7" textLength="126.0" fill="#c9d1d9" xml:space="preserve">size  ls -la ta</text>
+<path d="M169.4 186.0V205.0" fill="none" stroke="#39c5cf"/>
+<text x="182.0" y="199.7" textLength="16.8" fill="#39c5cf" xml:space="preserve">yi</text>
+<text x="266.0" y="199.7" textLength="92.4" fill="#c9d1d9" xml:space="preserve">copy the id</text>
+<path d="M698.6 186.0V205.0" fill="none" stroke="#39c5cf"/>
+<path d="M849.8 186.0V205.0" fill="none" stroke="#6e7681"/>
+<path d="M18.2 205.0V224.0" fill="none" stroke="#39c5cf"/>
+<path d="M169.4 205.0V224.0" fill="none" stroke="#39c5cf"/>
+<text x="182.0" y="218.7" textLength="16.8" fill="#39c5cf" xml:space="preserve">yo</text>
+<text x="266.0" y="218.7" textLength="126.0" fill="#c9d1d9" xml:space="preserve">copy the output</text>
+<path d="M698.6 205.0V224.0" fill="none" stroke="#39c5cf"/>
+<path d="M849.8 205.0V224.0" fill="none" stroke="#6e7681"/>
+<path d="M18.2 224.0V243.0" fill="none" stroke="#39c5cf"/>
+<path d="M169.4 224.0V243.0" fill="none" stroke="#39c5cf"/>
+<text x="182.0" y="237.7" textLength="16.8" fill="#39c5cf" xml:space="preserve">yp</text>
+<text x="266.0" y="237.7" textLength="268.8" fill="#c9d1d9" xml:space="preserve">copy the path of the output file</text>
+<path d="M698.6 224.0V243.0" fill="none" stroke="#39c5cf"/>
+<path d="M849.8 224.0V243.0" fill="none" stroke="#6e7681"/>
+<path d="M18.2 243.0V262.0" fill="none" stroke="#39c5cf"/>
+<path d="M169.4 243.0V262.0" fill="none" stroke="#39c5cf"/>
+<text x="186.2" y="256.7" text-anchor="middle" fill="#39c5cf">f</text>
+<text x="266.0" y="256.7" textLength="319.2" fill="#c9d1d9" xml:space="preserve">follow the output as it grows, or stop</text>
+<path d="M698.6 243.0V262.0" fill="none" stroke="#39c5cf"/>
+<path d="M849.8 243.0V262.0" fill="none" stroke="#6e7681"/>
+<path d="M18.2 262.0V281.0" fill="none" stroke="#39c5cf"/>
+<path d="M169.4 262.0V281.0" fill="none" stroke="#39c5cf"/>
+<text x="182.0" y="275.7" textLength="58.8" fill="#39c5cf" xml:space="preserve">l enter</text>
+<text x="266.0" y="275.7" textLength="151.2" fill="#c9d1d9" xml:space="preserve">into the main view</text>
+<path d="M698.6 262.0V281.0" fill="none" stroke="#39c5cf"/>
+<path d="M849.8 262.0V281.0" fill="none" stroke="#6e7681"/>
+<path d="M18.2 281.0V300.0" fill="none" stroke="#39c5cf"/>
+<path d="M169.4 281.0V300.0" fill="none" stroke="#39c5cf"/>
+<text x="182.0" y="294.7" textLength="25.2" fill="#39c5cf" xml:space="preserve">esc</text>
+<text x="266.0" y="294.7" textLength="361.2" fill="#c9d1d9" xml:space="preserve">clear the filter, the search, then the zoom</text>
+<path d="M698.6 281.0V300.0" fill="none" stroke="#39c5cf"/>
+<path d="M849.8 281.0V300.0" fill="none" stroke="#6e7681"/>
+<path d="M18.2 300.0V319.0" fill="none" stroke="#39c5cf"/>
+<path d="M169.4 300.0V319.0" fill="none" stroke="#39c5cf"/>
+<text x="182.0" y="313.7" textLength="25.2" fill="#39c5cf" xml:space="preserve">tab</text>
+<text x="266.0" y="313.7" textLength="84.0" fill="#c9d1d9" xml:space="preserve">next panel</text>
+<path d="M698.6 300.0V319.0" fill="none" stroke="#39c5cf"/>
+<path d="M849.8 300.0V319.0" fill="none" stroke="#6e7681"/>
+<path d="M18.2 319.0V338.0" fill="none" stroke="#39c5cf"/>
+<path d="M169.4 319.0V338.0" fill="none" stroke="#39c5cf"/>
+<text x="182.0" y="332.7" textLength="42.0" fill="#39c5cf" xml:space="preserve">S-tab</text>
+<text x="266.0" y="332.7" textLength="117.6" fill="#c9d1d9" xml:space="preserve">previous panel</text>
+<path d="M698.6 319.0V338.0" fill="none" stroke="#39c5cf"/>
+<path d="M849.8 319.0V338.0" fill="none" stroke="#6e7681"/>
+<path d="M18.2 338.0V357.0" fill="none" stroke="#39c5cf"/>
+<path d="M169.4 338.0V357.0" fill="none" stroke="#39c5cf"/>
+<text x="182.0" y="351.7" textLength="42.0" fill="#39c5cf" xml:space="preserve">g1-g4</text>
+<text x="266.0" y="351.7" textLength="226.8" fill="#c9d1d9" xml:space="preserve">go to a panel by its number</text>
+<path d="M698.6 338.0V357.0" fill="none" stroke="#39c5cf"/>
+<path d="M849.8 338.0V357.0" fill="none" stroke="#6e7681"/>
+<path d="M18.2 357.0V376.0" fill="none" stroke="#39c5cf"/>
+<path d="M169.4 357.0V376.0" fill="none" stroke="#39c5cf"/>
+<text x="182.0" y="370.7" textLength="33.6" fill="#39c5cf" xml:space="preserve">^W w</text>
+<text x="266.0" y="370.7" textLength="277.2" fill="#c9d1d9" xml:space="preserve">next view, the main view included</text>
+<path d="M698.6 357.0V376.0" fill="none" stroke="#39c5cf"/>
+<path d="M849.8 357.0V376.0" fill="none" stroke="#6e7681"/>
+<path d="M18.2 376.0V385.5H22.4" fill="none" stroke="#39c5cf"/>
+<path d="M22.4 385.5H165.2" fill="none" stroke="#39c5cf"/>
+<path d="M169.4 376.0V395.0" fill="none" stroke="#39c5cf"/>
+<text x="182.0" y="389.7" textLength="50.4" fill="#39c5cf" xml:space="preserve">^W j k</text>
+<text x="266.0" y="389.7" textLength="210.0" fill="#c9d1d9" xml:space="preserve">the panel below, or above</text>
+<path d="M698.6 376.0V395.0" fill="none" stroke="#39c5cf"/>
+<path d="M849.8 376.0V395.0" fill="none" stroke="#6e7681"/>
+<path d="M18.2 414.0V404.5H22.4" fill="none" stroke="#6e7681"/>
+<path d="M22.4 404.5H30.8" fill="none" stroke="#6e7681"/>
+<text x="30.8" y="408.7" textLength="92.4" fill="#6e7681" xml:space="preserve">[3] History</text>
+<path d="M123.2 404.5H165.2" fill="none" stroke="#6e7681"/>
+<path d="M169.4 395.0V414.0" fill="none" stroke="#39c5cf"/>
+<text x="182.0" y="408.7" textLength="50.4" fill="#39c5cf" xml:space="preserve">^W h l</text>
+<text x="266.0" y="408.7" textLength="235.2" fill="#c9d1d9" xml:space="preserve">the panels, or the main view</text>
+<path d="M698.6 395.0V414.0" fill="none" stroke="#39c5cf"/>
+<path d="M849.8 395.0V414.0" fill="none" stroke="#6e7681"/>
+<path d="M18.2 414.0V433.0" fill="none" stroke="#6e7681"/>
+<text x="26.6" y="427.7" text-anchor="middle" fill="#c9d1d9" class="b">✓</text>
+<text x="39.2" y="427.7" textLength="126.0" fill="#c9d1d9" class="b" xml:space="preserve">test-2  cargo t</text>
+<path d="M169.4 414.0V433.0" fill="none" stroke="#39c5cf"/>
+<text x="182.0" y="427.7" textLength="33.6" fill="#39c5cf" xml:space="preserve">^W o</text>
+<text x="266.0" y="427.7" textLength="268.8" fill="#c9d1d9" xml:space="preserve">only this view: zoom all the way</text>
+<path d="M698.6 414.0V433.0" fill="none" stroke="#39c5cf"/>
+<path d="M849.8 414.0V433.0" fill="none" stroke="#6e7681"/>
+<path d="M18.2 433.0V452.0" fill="none" stroke="#6e7681"/>
+<text x="26.6" y="446.7" text-anchor="middle" fill="#d29922">⊘</text>
+<text x="39.2" y="446.7" textLength="126.0" fill="#c9d1d9" xml:space="preserve">migrate npm run</text>
+<path d="M169.4 433.0V452.0" fill="none" stroke="#39c5cf"/>
+<text x="182.0" y="446.7" textLength="33.6" fill="#39c5cf" xml:space="preserve">^W =</text>
+<text x="266.0" y="446.7" textLength="235.2" fill="#c9d1d9" xml:space="preserve">every view at its usual size</text>
+<path d="M698.6 433.0V452.0" fill="none" stroke="#39c5cf"/>
+<path d="M849.8 433.0V452.0" fill="none" stroke="#6e7681"/>
+<path d="M18.2 452.0V471.0" fill="none" stroke="#6e7681"/>
+<text x="26.6" y="465.7" text-anchor="middle" fill="#3fb950">✓</text>
+<text x="39.2" y="465.7" textLength="117.6" fill="#c9d1d9" xml:space="preserve">docker  docker</text>
+<path d="M169.4 452.0V471.0" fill="none" stroke="#39c5cf"/>
+<text x="182.0" y="465.7" textLength="25.2" fill="#39c5cf" xml:space="preserve">+ _</text>
+<text x="266.0" y="465.7" textLength="126.0" fill="#c9d1d9" xml:space="preserve">zoom in, or out</text>
+<path d="M698.6 452.0V471.0" fill="none" stroke="#39c5cf"/>
+<path d="M849.8 452.0V471.0" fill="none" stroke="#6e7681"/>
+<path d="M18.2 471.0V480.5H22.4" fill="none" stroke="#6e7681"/>
+<path d="M22.4 480.5H165.2" fill="none" stroke="#6e7681"/>
+<path d="M169.4 471.0V490.0" fill="none" stroke="#39c5cf"/>
+<text x="182.0" y="484.7" textLength="42.0" fill="#39c5cf" xml:space="preserve">3j 4G</text>
+<text x="266.0" y="484.7" textLength="394.8" fill="#c9d1d9" xml:space="preserve">a number before a key repeats it or names a row</text>
+<path d="M698.6 471.0V490.0" fill="none" stroke="#39c5cf"/>
+<path d="M849.8 471.0V490.0" fill="none" stroke="#6e7681"/>
+<path d="M18.2 509.0V499.5H22.4" fill="none" stroke="#6e7681"/>
+<path d="M22.4 499.5H30.8" fill="none" stroke="#6e7681"/>
+<text x="30.8" y="503.7" textLength="84.0" fill="#6e7681" xml:space="preserve">[4] Events</text>
+<path d="M114.8 499.5H165.2" fill="none" stroke="#6e7681"/>
+<path d="M169.4 490.0V509.0" fill="none" stroke="#39c5cf"/>
+<text x="186.2" y="503.7" text-anchor="middle" fill="#39c5cf">j</text>
+<text x="203.0" y="503.7" text-anchor="middle" fill="#39c5cf">↓</text>
+<text x="266.0" y="503.7" textLength="33.6" fill="#c9d1d9" xml:space="preserve">down</text>
+<path d="M698.6 490.0V509.0" fill="none" stroke="#39c5cf"/>
+<path d="M849.8 490.0V509.0" fill="none" stroke="#6e7681"/>
+<path d="M18.2 509.0V528.0" fill="none" stroke="#6e7681"/>
+<text x="22.4" y="522.7" textLength="142.8" fill="#6e7681" xml:space="preserve">09:46:39 INFO  co</text>
+<path d="M169.4 509.0V528.0" fill="none" stroke="#39c5cf"/>
+<text x="186.2" y="522.7" text-anchor="middle" fill="#39c5cf">k</text>
+<text x="203.0" y="522.7" text-anchor="middle" fill="#39c5cf">↑</text>
+<text x="266.0" y="522.7" textLength="16.8" fill="#c9d1d9" xml:space="preserve">up</text>
+<path d="M698.6 509.0V528.0" fill="none" stroke="#39c5cf"/>
+<path d="M849.8 509.0V528.0" fill="none" stroke="#6e7681"/>
+<path d="M18.2 528.0V547.0" fill="none" stroke="#6e7681"/>
+<text x="22.4" y="541.7" textLength="142.8" fill="#6e7681" xml:space="preserve">09:46:43 INFO  co</text>
+<path d="M169.4 528.0V547.0" fill="none" stroke="#39c5cf"/>
+<text x="182.0" y="541.7" textLength="16.8" fill="#39c5cf" xml:space="preserve">gg</text>
+<text x="266.0" y="541.7" textLength="411.6" fill="#c9d1d9" xml:space="preserve">the first row, or the row of the number before it</text>
+<path d="M698.6 528.0V547.0" fill="none" stroke="#39c5cf"/>
+<path d="M849.8 528.0V547.0" fill="none" stroke="#6e7681"/>
+<path d="M18.2 547.0V566.0" fill="none" stroke="#6e7681"/>
+<text x="22.4" y="560.7" textLength="142.8" fill="#c9d1d9" class="b" xml:space="preserve">09:49:50 INFO  co</text>
+<path d="M169.4 547.0V556.5H173.6" fill="none" stroke="#39c5cf"/>
+<path d="M173.6 556.5H627.2" fill="none" stroke="#39c5cf"/>
+<text x="627.2" y="560.7" textLength="58.8" fill="#39c5cf" class="b" xml:space="preserve">1 of 40</text>
+<path d="M686.0 556.5H694.4" fill="none" stroke="#39c5cf"/>
+<path d="M698.6 547.0V556.5H694.4" fill="none" stroke="#39c5cf"/>
+<path d="M849.8 547.0V566.0" fill="none" stroke="#6e7681"/>
+<path d="M18.2 566.0V575.5H22.4" fill="none" stroke="#6e7681"/>
+<path d="M22.4 575.5H207.2" fill="none" stroke="#6e7681"/>
+<text x="207.2" y="579.7" textLength="67.2" fill="#6e7681" xml:space="preserve">12 of 12</text>
+<path d="M274.4 575.5H282.8" fill="none" stroke="#6e7681"/>
+<path d="M287.0 566.0V575.5H282.8" fill="none" stroke="#6e7681"/>
+<path d="M295.4 566.0V575.5H299.6" fill="none" stroke="#6e7681"/>
+<path d="M299.6 575.5H845.6" fill="none" stroke="#6e7681"/>
+<path d="M849.8 566.0V575.5H845.6" fill="none" stroke="#6e7681"/>
+<text x="22.4" y="598.7" textLength="42.0" fill="#39c5cf" xml:space="preserve">enter</text>
+<text x="72.8" y="598.7" textLength="25.2" fill="#6e7681" xml:space="preserve">run</text>
+<text x="119.0" y="598.7" text-anchor="middle" fill="#39c5cf">/</text>
+<text x="131.6" y="598.7" textLength="50.4" fill="#6e7681" xml:space="preserve">filter</text>
+<text x="198.8" y="598.7" textLength="25.2" fill="#39c5cf" xml:space="preserve">esc</text>
+<text x="232.4" y="598.7" textLength="42.0" fill="#6e7681" xml:space="preserve">close</text>
+</svg>
