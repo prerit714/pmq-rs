@@ -784,7 +784,7 @@ pub fn status(args: StatusArgs) -> i32 {
     };
     let mut text = String::new();
     text.push_str(&format!(
-        "daemon   {state}, pid {}, pmq-rs {}, epoch {}\n",
+        "daemon   {state}, pid {}, version {}, epoch {}\n",
         status.pid, status.version, status.epoch
     ));
     text.push_str(&format!(
